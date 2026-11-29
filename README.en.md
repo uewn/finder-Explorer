@@ -5,150 +5,80 @@
 </p>
 
 <h1 align="center">FinderExplorer</h1>
-<p align="center">A file workspace for macOS — browse, search, preview, organize, and share in one window.</p>
+<p align="center">A file workbench for macOS — browse, search, preview, organise and transfer in one window.</p>
 
-<p align="center">
-  <a href="https://github.com/uewn/finder-Explorer/releases/latest"><img src="https://img.shields.io/github/v/release/uewn/finder-Explorer?color=3b82f6&label=Download" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/uewn/finder-Explorer?color=2f9e64" alt="License"></a>
-  <img src="https://img.shields.io/badge/macOS-14%2B-8b94a3" alt="macOS 14 or later">
-  <img src="https://img.shields.io/badge/Apple%20Silicon%20%26%20Intel-supported-8b94a3" alt="Apple Silicon and Intel">
-</p>
+## About this repository
 
-<p align="center">
-  <a href="https://github.com/uewn/finder-Explorer/">Website</a> ·
-  <a href="https://github.com/uewn/finder-Explorer/releases/latest">Download</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="https://github.com/uewn/finder-Explorer/blob/main/Assets/PrivacyPolicy.txt">Privacy</a> ·
-  <a href="https://github.com/uewn/finder-Explorer/issues">Feedback</a>
-</p>
+This is a **personal fork** of [3egirlsdream/Mac-Explorer](https://github.com/3egirlsdream/Mac-Explorer).
+Changes on top of upstream:
 
-Finding Finder a bit cramped? FinderExplorer brings split panes, instant previews, full-text and image OCR search, batch renaming, and remote/LAN file transfers into a single macOS workspace. It is a standalone app that **never modifies or replaces Finder**, so you can try it alongside Finder without affecting your files.
+1. Renamed the product to **FinderExplorer** and replaced the app icon.
+2. Right-click menus can open a terminal; iTerm2 gets its own entry when installed.
+3. Trimmed the About page to remove the original author's feedback and community entries.
+4. Disconnected the upstream update feed so it cannot replace this build.
 
-![FinderExplorer workspace with tab groups and side-by-side list and icon views](.github/assets/readme-workspace.png)
-
-<p align="center"><sub>Tab groups and split panes: list view on one side, icon grid on the other, without juggling windows.</sub></p>
-
-## Performance vs Finder
-
-Measured across 8 everyday benchmarks comparing FinderExplorer 2.0.3 against macOS Finder (Apple M5 · 32 GB):
-
-- **Faster on large folders**: 0.10 s for 1,000 files (Finder: 0.93 s), and 0.59 s for 100,000 files (Finder: 1.69 s).
-- **Near-instant Space preview**: 0.09 s for a 12 MP JPEG and 0.07 s for a 20-page PDF (Finder: ~0.5–0.6 s).
-- **Lower memory footprint**: 727 MiB physical footprint after organizing tasks, nearly half of Finder's 1,279 MiB.
-
-![Benchmark overview comparing FinderExplorer 2.0.3 and Finder across folder open times, JPEG and PDF preview times, photo organization steps, and memory footprint](.github/assets/readme-finder-benchmark.png)
+The core file-manager logic is unchanged. See [LOCAL-CHANGES.md](LOCAL-CHANGES.md) for the exact
+files touched and [HANDOFF.md](HANDOFF.md) for build and release instructions.
 
 ## Features
 
-### 1. Multi-Folder Workspace: Split Panes, Groups & Workbench
+- **Multiple folders in one window**: tabs, split view and working groups with synchronised views.
+- **Search and preview**: global quick search, Quick Look style preview for images, PDF, Office and media.
+- **Batch work**: bulk rename workbench, archive handling, format conversion.
+- **Remote and cross-device**: SFTP, LocalSend over LAN, menu bar file delivery.
+- **Copilot**: drive rename, organise and convert with natural language; works with any OpenAI-compatible model.
+- **Appearance**: multiple background themes, folder styles, rebindable shortcuts, four UI languages.
 
-- **Split panes and tab groups**: Work across 2 to 4 panes (or a main-plus-side layout) with top tabs or a hover-to-expand **vertical tab bar**. Group related folders by project and save presets to restore an entire layout in one click.
-- **Four views, instant filtering**: Switch between list, icon grid, tree list, and gallery views. Narrow large folders quickly with grouping, multi-column filters, and type-to-jump navigation.
-- **Workbench & organization without moving files**: Start from a Workbench showing disks, tab groups, frequent folders, and recent files. Collect scattered items with nested tags, favorites, and star ratings while leaving source files where they are.
-- **File details & disk management**: Check camera EXIF metadata or copy a local file's SHA-256 hash in the info panel, and open Disk Management right from the sidebar to check mounted volumes and eject drives.
+## Install
 
-### 2. Find Fast, See Clearly: Global Search & Instant Preview
+Requires **macOS 14 or later** (Apple Silicon). The bundle ships with its own runtime, no .NET needed.
 
-![Global quick search panel showing keyword search and live Markdown preview on the right](.github/assets/readme-search.webp)
+1. Open the [releases page](https://gitee.com/zhoufangzhao/finder-explorer/releases).
+2. Download the latest DMG and drag **FinderExplorer** into Applications.
+3. On first launch, right-click the app and choose **Open**. If macOS reports the app is damaged:
 
-<p align="center"><sub>Press <code>⌘ K</code> for global search with live side-by-side preview — no need to open another app first.</sub></p>
+```bash
+xattr -dr com.apple.quarantine /Applications/FinderExplorer.app
+```
 
-- **Search names and contents with `⌘ K`**: Find indexed filenames, PDF text, and OCR text inside images. Preview any selected result right beside the list or jump straight to its folder.
-- **On-device photo analysis**: Browse photos by people, recognized text, scenes, dates, and places, and name people groups — all analyzed locally on your Mac.
-- **Preview in place with `Space`**: Inspect images, PDFs, Office documents, native video, folders, and nested archives without leaving the window. Edit Markdown with live rendering and compare code changes with a side-by-side Diff view.
+To build from source, see [HANDOFF.md](HANDOFF.md), or simply run:
 
-### 3. Clean Up Effortlessly: Batch Rename, Archives & Conversion
+```bash
+bash Tools/Distribution/rebuild-and-install.sh
+```
 
-![Batch rename workbench showing the rule sequence on the left and highlighted before/after filenames on the right](.github/assets/readme-batch-rename.webp)
-
-<p align="center"><sub>Batch rename workbench: stack rules on the left and inspect every filename diff before applying.</sub></p>
-
-- **Batch rename workbench**: Rename local files and folders across directories by combining replace, regex, numbering, date, case, cleanup, and template rules. Preview every diff, catch name conflicts upfront, save presets, and undo an entire batch if needed.
-- **Browse archives like folders**: Double-click ZIP, TAR, or 7Z archives to inspect contents and extract just the single file you need, or create password-protected ZIP, TAR.GZ, and TAR.BZ2 archives.
-- **Right-click file conversion**: Convert Markdown, text, or Word documents to PDF or Word, and batch-convert SVG, WebP, ICO, or ICNS images to PNG or JPG at custom sizes.
-- **Controllable background tasks**: Copies, moves, and extractions run in a dedicated queue with pause and resume. When names collide, compare file sizes and timestamps side by side before choosing to skip, replace, or keep both.
-
-### 4. Remote & Cross-Device: Servers, LocalSend & File Delivery
-
-<p align="center">
-  <img src=".github/assets/readme-localsend.webp" width="760" alt="Right-click to send local files via LocalSend to a phone or computer on the same network">
-</p>
-
-<p align="center"><sub>Send files or folders straight from the context menu to nearby phones and computers via LocalSend.</sub></p>
-
-- **Local and remote in one place**: Built-in SFTP client (password, private key, and fingerprint verification) that automatically uploads changes when you edit a remote file locally, plus macOS-mounted SMB and WebDAV with LAN server discovery.
-- **Git-aware browsing**: See Git status badges beside repository files, and view diffs, commit history, or stage changes right from the context menu.
-- **Quick LAN & Apple sharing**: Send files and folders via **LocalSend** (auto-discovery or direct IP, with incoming confirmation) or share anytime with **AirDrop**.
-- **Menu bar File Delivery & Staging**: Pull down Downloads, Desktop, or custom folders from the macOS menu bar even when the main window is closed. Drop scattered files into **Staging** to preview them together and drag them out to chat, email, or web uploads.
-
-<p align="center">
-  <img src=".github/assets/readme-delivery-en.webp" width="520" alt="Menu bar File Delivery and Staging panel showing Downloads, Desktop, and staged items">
-</p>
-
-<p align="center"><sub>Menu bar File Delivery & Staging: keep downloads, desktop, and staged files one click away.</sub></p>
-
-### 5. Copilot File Assistant
-
-- **Work with files in plain language**: Ask Copilot to find files by combining metadata/OCR/tag criteria, organize selections, draft batch-rename rules, convert formats, or summarize approved documents. Attach file or folder paths directly and reuse workflows with built-in or custom skills.
-- **Always asks before acting**: Before changing files or sending document contents to a model, Copilot shows its plan for your approval. Rename proposals can also open straight in the batch-rename workbench for fine-tuning.
-- Turn it on in **Settings → Copilot** using your own OpenAI-compatible API endpoint, model name, and API key (disabled by default).
-
-### 6. Make It Yours: Themes, Shortcuts & Extensions
-
-![Five FinderExplorer windows in different background themes, with a file conversion menu open in front](.github/assets/readme-themes.webp)
-
-<p align="center"><sub>Nine built-in background themes with frosted glass surfaces, shown with the right-click conversion menu.</sub></p>
-
-- **Themes & folder styles**: Enable **More themes** under **Settings → Appearance** to pick from nine tintable patterns or your own wallpaper with adjustable opacity, paired with light/dark frosted glass and Default, Frosted, Skeuomorphic, or photo-cover folders.
-- **Localization, shortcuts & file conversion**: Available in English, Simplified Chinese, Traditional Chinese, and French. Customize shortcuts with conflict checks and hold `⌘` for an on-screen cheat sheet. Both editions include built-in file conversion. The external plugin system is being redesigned. The website edition supports custom Workbench scripts.
-
-## Installation & Editions
-
-Requires **macOS 14 or later** on **Apple Silicon or Intel**. Downloads bundle the runtime — no separate .NET installation is required.
-
-1. Open the [latest release](https://github.com/uewn/finder-Explorer/releases/latest).
-2. Download the Apple Silicon DMG (`macos`) or Intel DMG (`macos-intel`) for your Mac (ZIP builds are also listed when available).
-3. Open the DMG and drag **FinderExplorer** into **Applications**.
-
-> This overview reflects the current source code. See the [changelog](CHANGELOG.md) for what is included in each published release.
-
-| Area | Website edition (Free & Open Source) | App Store edition |
-| --- | --- | --- |
-| File access | Standard macOS file permissions | Authorize folders via the system picker; manage in Settings |
-| Updates | In-app update checks and downloads | Managed through the App Store |
-| Conversion & scripts | Built-in conversion, custom scripts, and terminal actions | Built-in file conversion |
-| Git status | Uses your installed system Git | Available when Git and the repository are within authorized scope; some setups unsupported |
-
-## Default Shortcuts
+## Shortcuts
 
 | Shortcut | Action |
 | --- | --- |
 | `⌘ T` / `⌘ W` | New / close tab |
 | `Control Tab` / `Control Shift Tab` | Next / previous tab |
-| `⌘ L` | Focus the path bar |
-| `⌘ F` | Search in the active folder |
-| `⌘ K` / `⌘ Shift F` | Open global search |
-| `Space` | Preview the selected file or folder |
-| `Esc` | Close a preview or popup |
-| `⌘ Z` | Undo a supported file operation |
-| Hold `⌘` | Show shortcut hints (when enabled) |
+| `⌘ L` | Focus path bar |
+| `⌘ F` | Search current folder |
+| `⌘ K` / `⌘ Shift F` | Global search |
+| `Space` | Preview selection |
+| `Esc` | Close preview or popover |
+| `⌘ Z` | Undo the last file operation |
+| Hold `⌘` | Show shortcut hints (enable in Settings) |
 
-Rebind supported commands anytime in **Settings → Shortcuts**.
+Everything is rebindable under **Settings → Shortcuts**.
 
-## Privacy & Security
+## Privacy
 
-File indexes, tags, ratings, settings, image analysis results, and Copilot history stay local on your Mac, and image recognition runs on-device. External connections are only made when you opt into photo place-name lookup, configure your own AI provider, connect to a remote server, or transfer files with LocalSend.
+File index, tags, ratings, settings, image analysis results and Copilot history stay on this Mac;
+image analysis runs entirely locally. Network access only happens for the optional photo location
+lookup, your own configured AI service, remote servers, or LocalSend.
 
-Copilot asks for confirmation before sharing file details, sending file contents, or modifying files. For full transparency: saved Copilot API keys, SFTP passwords, and private-key passphrases are currently stored in the local application database without additional encryption. See the [privacy policy](https://github.com/uewn/finder-Explorer/blob/main/Assets/PrivacyPolicy.txt) for full details.
+Copilot asks for confirmation before sharing file metadata, sending document text or modifying files.
+Copilot API keys, SFTP passwords and key passphrases are stored unencrypted in the local app database.
 
-## Development & Feedback
+## Development
 
-See the [build guide](doc/BUILD.md) for compiling, packaging, signing, and notarization, and [testing instructions](AGENTS.md#自动测试) for isolated app tests. To report a bug or suggest a feature, open a [GitHub Issue](https://github.com/uewn/finder-Explorer/issues) with your macOS version, app version, and steps to reproduce.
-
-**QQ group `1106162306`**
-
-<img src=".github/assets/readme-qq-group.png" width="240" alt="QR code for the FinderExplorer QQ group">
+- Environment, build, test, packaging, signing, releases and upstream sync: [HANDOFF.md](HANDOFF.md).
+- Local customisations: [LOCAL-CHANGES.md](LOCAL-CHANGES.md).
+- Coding and design conventions: [AGENTS.md](AGENTS.md).
 
 ## License
 
-FinderExplorer is licensed under [GNU GPL v3.0 or later](LICENSE). Third-party notices are listed in [ThirdParty/Notices](ThirdParty/Notices/README.md).
+Inherits [GNU GPL v3.0 or later](LICENSE) from upstream. Third-party notices are in
+[ThirdParty/Notices](ThirdParty/Notices/README.md).
