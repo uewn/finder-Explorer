@@ -86,9 +86,7 @@ public partial class SettingsDialog
                 case "copilot": LoadCopilotSettings(); RefreshCopilotConsent(); break;
                 case "about":
                     AboutVersion.Text = _localizationService.Get("settings.version", _appUpdateService.CurrentVersion);
-                    PrivacyPolicyStatus.Text = PrivacyPolicy.Status;
                     SubscriptionSettings.IsVisible = DistributionChannel.IsAppStore;
-                    RefreshReviewButton();
                     break;
                 case "shortcuts": ShortcutSettingsHost.Content = new ShortcutSettingsView(ShortcutService.Resolve()); break;
             }

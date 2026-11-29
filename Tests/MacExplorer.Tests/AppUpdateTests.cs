@@ -27,7 +27,7 @@ public sealed class AppUpdateTests
     {
         var handler = new UpdateResponseHandler();
         using var http = new HttpClient(handler);
-        var service = new AppUpdateService(http);
+        var service = new AppUpdateService(http, new Uri("https://feed.test/version?Client=Test"));
         var memo = "feat: 标题\n\n  - 正文\n\n" + new string('长', 5000);
         handler.Version = new VersionInfo
         {
@@ -47,7 +47,7 @@ public sealed class AppUpdateTests
     public async Task LegacyBackendStillSupportsUpdateDetection(string latest, bool expected)
     {
         using var http = new HttpClient(new UpdateResponseHandler { Version = new VersionInfo { Version = latest, Memo = "旧接口日志" } });
-        var service = new AppUpdateService(http);
+        var service = new AppUpdateService(http, new Uri("https://feed.test/version?Client=Test"));
         var details = await service.GetVersionDetailsAsync(TestContext.Current.CancellationToken);
         Assert.Null(details!.History);
         Assert.Equal(expected, await service.CheckVersionAsync(TestContext.Current.CancellationToken) != null);
@@ -116,7 +116,6 @@ public sealed class AppUpdateTests
                 Assert.Contains(configured[0].DisplayLabel, labels);
                 Assert.Contains("我的应用", labels);
                 Assert.Contains(Services.Impl.LocalizationText.Get("收进「打开方式」子菜单"), labels);
-                Assert.Equal(PrivacyPolicy.Status, dialog.FindControl<TextBlock>("PrivacyPolicyStatus")!.Text);
             }
             language.SetLanguage(AppLanguage.System);
             Assert.Equal("system", ((ComboBoxItem)combo.SelectedItem!).Tag);
@@ -247,7 +246,7 @@ public sealed class AppUpdateTests
         try
         {
             var ct = TestContext.Current.CancellationToken;
-            var app = Path.Combine(root.FullName, "Mac Explorer.app");
+            var app = Path.Combine(root.FullName, "FinderExplorer.app");
             var contents = Path.Combine(app, "Contents");
             Directory.CreateDirectory(Path.Combine(contents, "MacOS"));
             File.Copy("/usr/bin/true", Path.Combine(contents, "MacOS", "MacExplorer"));

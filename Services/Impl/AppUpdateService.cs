@@ -9,13 +9,22 @@ namespace MacExplorer.Services.Impl;
 public class AppUpdateService : IAppUpdateService
 {
     private readonly HttpClient _http;
+    private readonly Uri? _versionFeed;
     private const string DefaultBundleIdentifier = "com.thankful.top.macexplorer";
-    private const string VersionApiUrl =
-        "http://thankful.top:4396/api/CloudSync/GetVersion?Client=MacExplorer";
 
     public AppUpdateService(HttpClient http)
+        : this(http, null)
+    {
+    }
+
+    /// <param name="versionFeed">
+    /// Own release feed, if this build has one. Null keeps the app offline regarding updates:
+    /// the upstream feed belongs to the original project and would replace this build.
+    /// </param>
+    internal AppUpdateService(HttpClient http, Uri? versionFeed)
     {
         _http = http;
+        _versionFeed = versionFeed;
     }
 
     public string CurrentVersion => FormatVersion(GetCurrentVersion());
@@ -35,9 +44,17 @@ public class AppUpdateService : IAppUpdateService
 
     public async Task<VersionInfo?> GetVersionDetailsAsync(CancellationToken ct = default)
     {
+        // Without an own feed the app must stay offline: the upstream endpoint belongs to the
+        // original project, and installing from it would replace this fork's build.
+        if (_versionFeed == null)
+        {
+            ct.ThrowIfCancellationRequested();
+            return null;
+        }
+
         DistributionChannel.RequireWebsite("自更新");
         var response = await _http.GetFromJsonAsync(
-            VersionApiUrl + "&CurrentVersion=" + Uri.EscapeDataString(CurrentVersion), WebAppJsonContext.Default.VersionCheckResponse, ct).ConfigureAwait(false);
+            _versionFeed + "&CurrentVersion=" + Uri.EscapeDataString(CurrentVersion), WebAppJsonContext.Default.VersionCheckResponse, ct).ConfigureAwait(false);
 
         if (response?.Success != true)
             throw new InvalidOperationException("更新服务器返回了失败状态");

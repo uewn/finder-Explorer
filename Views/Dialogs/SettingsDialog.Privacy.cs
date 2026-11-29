@@ -57,10 +57,4 @@ public partial class SettingsDialog
             CopilotConsentStatus.Text = MacExplorer.Services.Impl.LocalizationText.Get("撤回未能保存：{0} 当前会话已停止后续分享；请修复存储后重试，避免重启后恢复旧许可。", ex.Message);
         }
     }
-
-    private async void OnPrivacyPolicy(object? sender, RoutedEventArgs e)
-    {
-        try { await PrivacyPolicy.ShowAsync(this); }
-        catch (Exception ex) { PrivacyPolicyStatus.Text = ex.Message; }
-    }
 }

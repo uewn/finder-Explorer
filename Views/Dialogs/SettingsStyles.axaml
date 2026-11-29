@@ -52,7 +52,7 @@
                             BorderBrush="{DynamicResource DialogDividerBrush}" BorderThickness="0,0,1,0">
                         <DockPanel Margin="10,58,10,14">
                             <Grid DockPanel.Dock="Top" ColumnDefinitions="28,*" ColumnSpacing="8" Margin="8,0,0,16">
-                                <Image Source="/Assets/appicon.ico" Width="28" Height="28"/>
+                                <Image Source="/Assets/appicon.png" Width="28" Height="28"/>
                                 <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
                                     <TextBlock Text="{loc:Loc ui.072}" FontSize="{DynamicResource FontSizeBody}" FontWeight="{StaticResource FontWeightSemibold}"/>
                                     <TextBlock Text="{loc:Loc app.name}" FontSize="{DynamicResource FontSizeCaption}" TextTrimming="CharacterEllipsis"

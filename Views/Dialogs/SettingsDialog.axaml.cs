@@ -216,9 +216,7 @@ public partial class SettingsDialog : DialogWindow
             if (IsPageLoaded("about"))
             {
                 AboutVersion.Text = _localizationService.Get("settings.version", _appUpdateService.CurrentVersion);
-                PrivacyPolicyStatus.Text = PrivacyPolicy.Status;
                 RefreshUpdateButtonText();
-                RefreshReviewButton();
             }
             if (IsPageLoaded("copilot")) RefreshCopilotConsent();
             if (IsPageLoaded("send")) UpdateLocalSendStatus();
@@ -1011,44 +1009,6 @@ public partial class SettingsDialog : DialogWindow
         catch (Exception ex)
         {
             SetUpdateState(UpdateState.Error, MacExplorer.Services.Impl.LocalizationText.Get("检查失败: {0}", ex.Message));
-        }
-    }
-
-    private async void OnFeedback(object? sender, RoutedEventArgs e)
-    {
-        try
-        {
-            if (!await Launcher.LaunchUriAsync(new Uri("https://github.com/3egirlsdream/Mac-Explorer/issues/new/choose")))
-                AppToast.ShowError(this, _localizationService["settings.feedback.open_failed"]);
-        }
-        catch (Exception)
-        {
-            AppToast.ShowError(this, _localizationService["settings.feedback.open_failed"]);
-        }
-    }
-
-    private void RefreshReviewButton()
-    {
-        var key = DistributionChannel.IsAppStore ? "settings.review.store" : "settings.review.github";
-        ReviewButton.Content = _localizationService[key];
-        var hint = _localizationService[key + ".tip"];
-        ToolTip.SetTip(ReviewButton, hint);
-        AutomationProperties.SetName(ReviewButton, hint);
-    }
-
-    private async void OnReview(object? sender, RoutedEventArgs e)
-    {
-        var uri = DistributionChannel.IsAppStore
-            ? Services.Impl.AppStoreUpdateService.ReviewPageUri
-            : new Uri("https://github.com/3egirlsdream/Mac-Explorer");
-        try
-        {
-            if (!await (_launcher ?? Launcher).LaunchUriAsync(uri))
-                AppToast.ShowError(this, _localizationService["settings.review.open_failed"]);
-        }
-        catch (Exception)
-        {
-            AppToast.ShowError(this, _localizationService["settings.review.open_failed"]);
         }
     }
 
