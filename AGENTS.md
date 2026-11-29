@@ -1,5 +1,8 @@
 > Talk to me ELI5 by default and go deeper if I ask.
 
+> 本仓库是 FinderExplorer fork：接手开发先读 `HANDOFF.md`（环境／构建／打包／同步上游），
+> 本地定制清单见 `LOCAL-CHANGES.md`；本文件只记录通用约定，同步上游时会跟着变。
+
 # Commit 风格
 
 - 标题简短概括修改；正文按 `1. `、`2. `、`3. ` 连续编号，用中文更新日志风格描述实际变化。
