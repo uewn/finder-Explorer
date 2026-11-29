@@ -43,7 +43,7 @@ fi
 echo
 if [ "${fails}" -eq 0 ]; then
     echo "全部检查通过。建议再跑一次测试："
-    echo "  PATH=\"\${HOME}/.dotnet:\${PATH}\" dotnet test Tests/MacExplorer.Tests/MacExplorer.Tests.csproj"
+    echo "  bash Tools/Testing/run-tests.sh fast"
 else
     echo "有 ${fails} 项检查未通过，请手动核对后再打包。"
     exit 1

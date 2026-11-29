@@ -73,13 +73,12 @@ git --no-pager log --oneline --no-decorate "${base}..upstream/main" | sed 's/^/ 
 echo
 echo "上游改动的文件数：$(git diff --name-only "${base}" upstream/main | wc -l | tr -d ' ')"
 
-# Flag overlaps: files that upstream touched and this fork also changed since the merge base.
+# Anything upstream touched that this fork also customised needs a human decision.
+# The list itself is the "locally changed" record, so no extra history check is needed.
 overlap=()
 for file in "${protected[@]}"; do
     if git diff --name-only "${base}" upstream/main -- "${file}" | grep -q .; then
-        if git diff --name-only "${base}" HEAD -- "${file}" | grep -q .; then
-            overlap+=("${file}")
-        fi
+        overlap+=("${file}")
     fi
 done
 
