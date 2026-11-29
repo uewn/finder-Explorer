@@ -19,7 +19,7 @@
 ```bash
 dotnet build MacExplorer.csproj -c Debug -p:SkipMacOSReleaseDMG=true
 MACEXPLORER_DELIVERY_SMOKE=native-drag bash Tools/Testing/run-isolated.sh \
-  'bin/Debug/net10.0/osx-arm64/Mac Explorer.app/Contents/MacOS/MacExplorer'
+  'bin/Debug/net10.0/osx-arm64/FinderExplorer.app/Contents/MacOS/MacExplorer'
 ```
 
 此入口仅在 Debug 隔离实例中执行，使用本次测试目录；会实际发送鼠标和 Escape 输入。原生报告、完成截图、构建日志及测试摘要保存在 `outputs/sidebar-drag-crash-20261113/fixed/`，原故障采样和最小复现保存在其上级目录。当前已加载旧原生库的进程需重启，不能通过托管热更新应用此修复。

@@ -7,7 +7,7 @@ import time
 
 
 def create_dmg(source, output):
-    command = ["hdiutil", "create", "-volname", "Mac Explorer", "-srcfolder", str(source),
+    command = ["hdiutil", "create", "-volname", "FinderExplorer", "-srcfolder", str(source),
                "-ov", "-format", "UDZO", "-imagekey", "zlib-level=9", str(output)]
     for attempt in range(3):
         result = subprocess.run(command, capture_output=True, text=True)

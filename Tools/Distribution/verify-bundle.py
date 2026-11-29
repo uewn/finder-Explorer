@@ -17,7 +17,7 @@ errors = []
 if info.get('DistributionChannel') != channel: errors.append('Bundle channel metadata does not match requested channel')
 if not info.get('PrivacyPolicyURL', '').startswith('https://'): errors.append('Missing HTTPS privacy policy URL')
 if channel == 'AppStore':
-    if app.name != '文件资源管理器.app': errors.append('App Store bundle must be named 文件资源管理器.app')
+    if app.name != 'FinderExplorer.app': errors.append('App Store bundle must be named FinderExplorer.app')
     if any(info.get(key) != '文件资源管理器' for key in ['CFBundleName', 'CFBundleDisplayName']):
         errors.append('App Store base display names must match the English listing: 文件资源管理器')
     for locale, name in [('zh-Hans', '文件资源管理器'), ('en', '文件资源管理器')]:
@@ -39,7 +39,7 @@ if channel == 'AppStore':
             errors.append('Missing or invalid LSHandlerRank: ' + document_type.get('CFBundleTypeName', '(unnamed)'))
     if not (app / 'Contents/MacOS/MacExplorer.Git').is_file(): errors.append('Missing optional Git query helper')
     if info.get('LSApplicationCategoryType') not in {'public.app-category.utilities', 'public.app-category.productivity', 'public.app-category.developer-tools'}:
-        errors.append('Missing or unsupported Mac Explorer App Store category')
+        errors.append('Missing or unsupported FinderExplorer App Store category')
     if not info.get('NSHumanReadableCopyright', '').strip(): errors.append('Missing copyright')
     if not re.fullmatch(r'[0-9]+(?:\.[0-9]+){0,2}', info.get('CFBundleVersion', '')): errors.append('Invalid App Store build number')
     attributes = subprocess.check_output(['xattr', '-r', '-s', str(app)], text=True)

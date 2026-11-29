@@ -39,7 +39,7 @@ public class SearchOmniboxProvider : IOmniboxProvider
 
         // Unlike an in-folder Finder search, global quick search deliberately
         // queries the complete local index. The index only contains locations that
-        // Mac Explorer was permitted to read and has already indexed.
+        // FinderExplorer was permitted to read and has already indexed.
         var results = _searchService != null
             ? await SearchWithMacExplorerLogicAsync(viewModel, value, cancellationToken)
             : _fileIndex != null

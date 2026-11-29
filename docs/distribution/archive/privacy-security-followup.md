@@ -2,7 +2,7 @@
 
 > 历史执行与验收记录；当前构建和发布说明见 [双渠道说明](../mac-app-store.md)。
 
-> 2026-10-01 后续交付与当前状态见 [可靠性与发布保障](reliability-release-followup.md)。下文保留其原审核日期与当时事实；正式隐私政策现位于 https://3egirlsdream.github.io/Mac-Explorer/privacy/ 。
+> 2026-10-01 后续交付与当前状态见 [可靠性与发布保障](reliability-release-followup.md)。下文保留其原审核日期与当时事实；正式隐私政策现位于 https://uewn.github.io/finder-Explorer/privacy/ 。
 
 日期：2026-09-30。工作目录：`/Users/jiangxinji/Documents/FKFinder`。本次只做本地实现与验证，没有提交、推送、升级应用版本或发布。
 
@@ -77,11 +77,11 @@ task_web=/private/tmp/fkfinder-followup-website-final/bin
 task_store=/private/tmp/fkfinder-followup-store-final/bin
 task_python=/private/tmp/fkfinder-sftp-qa-venv/bin/python
 
-MACEXPLORER_TEST_REPOSITORY="$task_repo" MACEXPLORER_TEST_APP_OUTPUT="$task_web/MacExplorer/debug_osx-arm64/Mac Explorer.app/Contents/MacOS" MACEXPLORER_SFTP_TEST_PYTHON="$task_python" bash Tools/Testing/run-isolated.sh "$task_web/MacExplorer.Tests/debug_osx-arm64/MacExplorer.Tests" -class MacExplorer.Tests.PrivacySecurityFollowupTests -class MacExplorer.Tests.SecurityDialogTests -class MacExplorer.Tests.SftpLoopbackTests
+MACEXPLORER_TEST_REPOSITORY="$task_repo" MACEXPLORER_TEST_APP_OUTPUT="$task_web/MacExplorer/debug_osx-arm64/FinderExplorer.app/Contents/MacOS" MACEXPLORER_SFTP_TEST_PYTHON="$task_python" bash Tools/Testing/run-isolated.sh "$task_web/MacExplorer.Tests/debug_osx-arm64/MacExplorer.Tests" -class MacExplorer.Tests.PrivacySecurityFollowupTests -class MacExplorer.Tests.SecurityDialogTests -class MacExplorer.Tests.SftpLoopbackTests
 
-MACEXPLORER_TEST_REPOSITORY="$task_repo" MACEXPLORER_TEST_APP_OUTPUT="$task_web/MacExplorer/debug_osx-arm64/Mac Explorer.app/Contents/MacOS" bash Tools/Testing/run-isolated.sh "$task_web/MacExplorer.Tests/debug_osx-arm64/MacExplorer.Tests" -class MacExplorer.Tests.ArchiveServiceTests -class MacExplorer.Tests.ArchivePathHelperTests -class MacExplorer.Tests.ArchiveExtractionPathHelperTests -class MacExplorer.Tests.CopilotCoreTests -class MacExplorer.Tests.CopilotReviewRegressionTests -class MacExplorer.Tests.CopilotWindowReviewTests -class MacExplorer.Tests.CopilotIndexedSearchTests -class MacExplorer.Tests.CopilotReasoningReplayTests -class MacExplorer.Tests.CopilotEmptyReasoningTests -class MacExplorer.Tests.DistributionCommonTests -class MacExplorer.Tests.PdfAnalysisTests -class MacExplorer.Tests.FileListLoadingPipelineTests
+MACEXPLORER_TEST_REPOSITORY="$task_repo" MACEXPLORER_TEST_APP_OUTPUT="$task_web/MacExplorer/debug_osx-arm64/FinderExplorer.app/Contents/MacOS" bash Tools/Testing/run-isolated.sh "$task_web/MacExplorer.Tests/debug_osx-arm64/MacExplorer.Tests" -class MacExplorer.Tests.ArchiveServiceTests -class MacExplorer.Tests.ArchivePathHelperTests -class MacExplorer.Tests.ArchiveExtractionPathHelperTests -class MacExplorer.Tests.CopilotCoreTests -class MacExplorer.Tests.CopilotReviewRegressionTests -class MacExplorer.Tests.CopilotWindowReviewTests -class MacExplorer.Tests.CopilotIndexedSearchTests -class MacExplorer.Tests.CopilotReasoningReplayTests -class MacExplorer.Tests.CopilotEmptyReasoningTests -class MacExplorer.Tests.DistributionCommonTests -class MacExplorer.Tests.PdfAnalysisTests -class MacExplorer.Tests.FileListLoadingPipelineTests
 
-MACEXPLORER_TEST_REPOSITORY="$task_repo" MACEXPLORER_TEST_APP_OUTPUT="$task_store/MacExplorer/debug_osx-arm64/Mac Explorer.app/Contents/MacOS" MACEXPLORER_SFTP_TEST_PYTHON="$task_python" bash Tools/Testing/run-isolated.sh "$task_store/MacExplorer.Tests/debug_osx-arm64/MacExplorer.Tests" -class MacExplorer.Tests.PrivacySecurityFollowupTests -class MacExplorer.Tests.SecurityDialogTests -class MacExplorer.Tests.SftpLoopbackTests -class MacExplorer.Tests.DistributionCommonTests
+MACEXPLORER_TEST_REPOSITORY="$task_repo" MACEXPLORER_TEST_APP_OUTPUT="$task_store/MacExplorer/debug_osx-arm64/FinderExplorer.app/Contents/MacOS" MACEXPLORER_SFTP_TEST_PYTHON="$task_python" bash Tools/Testing/run-isolated.sh "$task_store/MacExplorer.Tests/debug_osx-arm64/MacExplorer.Tests" -class MacExplorer.Tests.PrivacySecurityFollowupTests -class MacExplorer.Tests.SecurityDialogTests -class MacExplorer.Tests.SftpLoopbackTests -class MacExplorer.Tests.DistributionCommonTests
 ```
 
 | 最终运行 | Total | Errors / Failed / Skipped | 日志 |
@@ -101,8 +101,8 @@ Swift 边界测试编译生产中的许可函数，使用 CLGeocoder spy 验证�
 静态包检查：
 
 ```sh
-python3 Tools/Distribution/verify-bundle.py '/private/tmp/fkfinder-followup-website-final/bin/MacExplorer/debug_osx-arm64/Mac Explorer.app' Website
-python3 Tools/Distribution/verify-bundle.py '/private/tmp/fkfinder-followup-store-final/bin/MacExplorer/debug_osx-arm64/Mac Explorer.app' AppStore
+python3 Tools/Distribution/verify-bundle.py '/private/tmp/fkfinder-followup-website-final/bin/MacExplorer/debug_osx-arm64/FinderExplorer.app' Website
+python3 Tools/Distribution/verify-bundle.py '/private/tmp/fkfinder-followup-store-final/bin/MacExplorer/debug_osx-arm64/FinderExplorer.app' AppStore
 ```
 
 两次退出 0、`errors: []`，日志分别为 `/private/tmp/fkfinder-followup-website-bundle.log` 和 `/private/tmp/fkfinder-followup-store-bundle.log`。只证明脚本列出的包结构、渠道及 native 架构／最低系统信息，未证明商店签名、entitlements 生效、真实 security-scoped picker 或 Store 发布。

@@ -18,7 +18,7 @@ public sealed class WebDavNativeTests
         Assert.SkipWhen(string.IsNullOrEmpty(python), "Set MACEXPLORER_WEBDAV_TEST_PYTHON to an isolated WsgiDAV QA virtualenv.");
         var repository = NativeHarnessRunner.FindRepositoryRoot();
         var architecture = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant();
-        var executable = Path.Combine(repository, $"bin/Debug/net10.0/osx-{architecture}/Mac Explorer.app/Contents/MacOS/MacExplorer");
+        var executable = Path.Combine(repository, $"bin/Debug/net10.0/osx-{architecture}/FinderExplorer.app/Contents/MacOS/MacExplorer");
         Assert.True(File.Exists(executable), "Build the Debug app bundle before running native WebDAV checks.");
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
         timeout.CancelAfter(TimeSpan.FromSeconds(160));

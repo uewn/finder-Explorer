@@ -1,6 +1,6 @@
 # 使用 Xcode 编译
 
-1. 保持整个 `Mac-Explorer` 文件夹完整，不要只复制 `.xcodeproj`。
+1. 保持整个 `finder-Explorer` 文件夹完整，不要只复制 `.xcodeproj`。
 2. 双击 `MacExplorer.xcodeproj`。
 3. 在窗口顶部选择 `MacExplorer > My Mac`。
 4. 按 **Command-B**，或选择 **Product > Build**。不要选择 Product > Clean。
@@ -8,14 +8,14 @@
 6. 看到 **Build Succeeded** 后，选择 **Product > Run**；也可以在 Finder 中打开：
 
 ```text
-bin/Debug/net10.0/osx-arm64/Mac Explorer.app
+bin/Debug/net10.0/osx-arm64/FinderExplorer.app
 ```
 
 Xcode 工程现在使用标准的 macOS Application Target。Run Scheme 会从
 Xcode 的 Build Products 中启动 App 包内的实际可执行文件：
 
 ```text
-bin/Debug/net10.0/osx-arm64/Mac Explorer.app/Contents/MacOS/MacExplorer
+bin/Debug/net10.0/osx-arm64/FinderExplorer.app/Contents/MacOS/MacExplorer
 ```
 
 如果构建失败，请在 Xcode 左侧点带感叹号的“问题导航器”，复制第一条红色错误信息；“Clean Succeeded”只表示清理成功，不代表已经编译。

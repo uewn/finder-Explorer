@@ -1,4 +1,4 @@
-# Mac Explorer / Finder native comparison
+# FinderExplorer / Finder native comparison
 
 This tool observes the official v1.0.64 binary externally. It never links benchmark code into the product or changes product behavior. Existing uncommitted DemoRecord/product work is left in place.
 

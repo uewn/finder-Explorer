@@ -8,7 +8,7 @@
 
 - [下载完整 SDK](developers/sdk.html)，解压后保留整个目录。
 - 安装 .NET 10 SDK。首次还原依赖需要联网。
-- 使用 Mac Explorer 1.0.45 或更新的兼容版本安装、调试插件。
+- 使用 FinderExplorer 1.0.45 或更新的兼容版本安装、调试插件。
 - SDK 1.0.1 支持协议 API v1 / v2，新插件推荐 API v2。窗口 SDK 使用 Avalonia 12.0.4。
 
 SDK 目录：

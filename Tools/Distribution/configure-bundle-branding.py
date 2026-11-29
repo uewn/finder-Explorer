@@ -5,7 +5,7 @@ import plistlib
 import sys
 
 
-STORE_NAMES = {'zh-Hans': '文件资源管理器', 'en': '文件资源管理器'}
+STORE_NAMES = {'zh-Hans': 'FinderExplorer', 'en': 'FinderExplorer'}
 NETWORK_USAGE = {
     'zh-Hans': '用于发现局域网中的共享电脑、连接 SMB 共享，以及通过文件速递发现设备和传输文件。',
     'en': 'Discover shared computers on your local network, connect to SMB shares, and find devices and transfer files with File Delivery.',
@@ -19,7 +19,7 @@ def configure(app, channel):
         info['CFBundleDisplayName'] = info['CFBundleName'] = STORE_NAMES['en']
         info['CFBundleDevelopmentRegion'] = 'en'
         info['CFBundleLocalizations'] = list(STORE_NAMES)
-        info['NSHumanReadableCopyright'] = '© 2026 文件资源管理器'
+        info['NSHumanReadableCopyright'] = '© 2026 FinderExplorer'
     elif channel != 'Website':
         raise ValueError('Unknown distribution channel: ' + channel)
     for locale, description in NETWORK_USAGE.items():

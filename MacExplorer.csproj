@@ -174,8 +174,8 @@
   <Target Name="CreateMacOSBundle" AfterTargets="Publish" Condition="$([MSBuild]::IsOSPlatform('osx')) and '$(SkipMacOSBundle)' != 'true' and '$(PublishAot)' == 'true'">
     <Error Condition="'$(DistributionChannel)' == 'AppStore' and '$(AppStoreBundleId)' == ''" Text="Set AppStoreBundleId explicitly; website identity is preserved." />
     <PropertyGroup>
-      <_AppBundleName Condition="'$(DistributionChannel)' == 'Website'">Mac Explorer.app</_AppBundleName>
-      <_AppBundleName Condition="'$(DistributionChannel)' == 'AppStore'">文件资源管理器.app</_AppBundleName>
+      <_AppBundleName Condition="'$(DistributionChannel)' == 'Website'">FinderExplorer.app</_AppBundleName>
+      <_AppBundleName Condition="'$(DistributionChannel)' == 'AppStore'">FinderExplorer.app</_AppBundleName>
       <_AppBundleDir>$(OutputPath)$(_AppBundleName)</_AppBundleDir>
       <_MacOSDir>$(_AppBundleDir)/Contents/MacOS</_MacOSDir>
       <_ResourcesDir>$(_AppBundleDir)/Contents/Resources</_ResourcesDir>
@@ -244,9 +244,9 @@
 
   <Target Name="CreateMacOSReleaseDMG" AfterTargets="CreateMacOSBundle" Condition="$([MSBuild]::IsOSPlatform('osx')) and '$(Configuration)' == 'Release' and '$(SkipMacOSReleaseDMG)' != 'true' and '$(DistributionChannel)' == 'Website'">
     <PropertyGroup>
-      <_ReleaseAppBundle>$(OutputPath)Mac Explorer.app</_ReleaseAppBundle>
+      <_ReleaseAppBundle>$(OutputPath)FinderExplorer.app</_ReleaseAppBundle>
       <_ReleaseArchSuffix Condition="'$(RuntimeIdentifier)' == 'osx-x64'">-intel</_ReleaseArchSuffix>
-      <_ReleaseDMG>$(OutputPath)MacExplorer-$(Version)-macos$(_ReleaseArchSuffix).dmg</_ReleaseDMG>
+      <_ReleaseDMG>$(OutputPath)FinderExplorer-$(Version)-macos$(_ReleaseArchSuffix).dmg</_ReleaseDMG>
       <_DMGStaging>$(OutputPath)dmg-staging</_DMGStaging>
     </PropertyGroup>
 

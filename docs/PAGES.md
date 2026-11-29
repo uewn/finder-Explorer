@@ -1,6 +1,6 @@
 # GitHub Pages 官网
 
-正式地址为 <https://macexplorer.top/>。GitHub Pages 将旧项目地址和 `www` 入口重定向到主域名，保留语言及文档路径。
+正式地址为 <https://github.com/uewn/finder-Explorer/>。GitHub Pages 将旧项目地址和 `www` 入口重定向到主域名，保留语言及文档路径。
 
 Pages 继续使用 `main` 分支的 `/docs` 目录。页面是纯静态 HTML、CSS 和 JavaScript，部署无需 Node.js、Python 或构建步骤。新版采用亮色细网格背景，首屏使用产品名称、简短定位、下载按钮和完整的文件列表及右键菜单界面；下滑后按四个分区介绍 16 项特色功能。底部使用居中介绍与胶囊入口，链接至 GitHub、插件 SDK、插件发布和问题反馈。
 
@@ -55,7 +55,7 @@ NODE_PATH=/tmp/mac-explorer-pages-tools/node_modules \
 
 ## SEO 与上线
 
-- 中英文标题和正文明确说明产品名称 **Mac Explorer** 及 **Mac 文件资源管理器 / Mac file manager**；简体页面的软件别名包含无空格的“Mac文件资源管理器”。不堆叠隐藏关键词。
+- 中英文标题和正文明确说明产品名称 **FinderExplorer** 及 **Mac 文件资源管理器 / Mac file manager**；简体页面的软件别名包含无空格的“Mac文件资源管理器”。不堆叠隐藏关键词。
 - 每种语言都有独立、自指向的 canonical，以及互相对应的四种语言 `hreflang` 与 `x-default`。
 - `WebSite`、`WebPage`、`SoftwareApplication` JSON-LD 描述网站及官网免费版；App Store 版的订阅差异在 FAQ 明确说明。不编造评价、评分或下载量。
 - 生成 Open Graph / Twitter 分享信息、图像说明与尺寸，正文是可直接抓取的 HTML。

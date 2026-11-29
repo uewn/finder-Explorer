@@ -1,42 +1,42 @@
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <img src="Assets/appicon.svg" width="112" alt="Mac Explorer 图标">
+  <img src="Assets/appicon.png" width="112" alt="FinderExplorer 图标">
 </p>
 
-<h1 align="center">Mac Explorer</h1>
+<h1 align="center">FinderExplorer</h1>
 <p align="center">为 macOS 打造的文件工作台——浏览、搜索、预览、整理与传输，一个窗口搞定。</p>
 
 <p align="center">
-  <a href="https://github.com/3egirlsdream/Mac-Explorer/releases/latest"><img src="https://img.shields.io/github/v/release/3egirlsdream/Mac-Explorer?color=3b82f6&label=Download" alt="最新版本"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/3egirlsdream/Mac-Explorer?color=2f9e64" alt="许可证"></a>
+  <a href="https://github.com/uewn/finder-Explorer/releases/latest"><img src="https://img.shields.io/github/v/release/uewn/finder-Explorer?color=3b82f6&label=Download" alt="最新版本"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/uewn/finder-Explorer?color=2f9e64" alt="许可证"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-8b94a3" alt="macOS 14 或更新版本">
   <img src="https://img.shields.io/badge/Apple%20Silicon%20%26%20Intel-supported-8b94a3" alt="支持 Apple Silicon 与 Intel">
 </p>
 
 <p align="center">
-  <a href="https://macexplorer.top/">官网</a> ·
-  <a href="https://github.com/3egirlsdream/Mac-Explorer/releases/latest">下载</a> ·
+  <a href="https://github.com/uewn/finder-Explorer/">官网</a> ·
+  <a href="https://github.com/uewn/finder-Explorer/releases/latest">下载</a> ·
   <a href="CHANGELOG.md">更新日志</a> ·
-  <a href="https://macexplorer.top/privacy/">隐私政策</a> ·
-  <a href="https://github.com/3egirlsdream/Mac-Explorer/issues">反馈</a>
+  <a href="https://github.com/uewn/finder-Explorer/blob/main/Assets/PrivacyPolicy.txt">隐私政策</a> ·
+  <a href="https://github.com/uewn/finder-Explorer/issues">反馈</a>
 </p>
 
-觉得系统自带的 Finder 不够好用？Mac Explorer 把日常找文件、看文件、批量整理和跨设备传文件收进同一个窗口，不用在十几个 Finder 窗口和零散小工具之间来回切。它是完全独立的应用，**不会修改或替换系统 Finder**，随时可以放心试用。
+觉得系统自带的 Finder 不够好用？FinderExplorer 把日常找文件、看文件、批量整理和跨设备传文件收进同一个窗口，不用在十几个 Finder 窗口和零散小工具之间来回切。它是完全独立的应用，**不会修改或替换系统 Finder**，随时可以放心试用。
 
-![Mac Explorer 工作台：页签工作组与并排显示的列表和图标视图](.github/assets/readme-workspace.png)
+![FinderExplorer 工作台：页签工作组与并排显示的列表和图标视图](.github/assets/readme-workspace.png)
 
 <p align="center"><sub>页签工作组与左右分屏：一边列表、一边图标网格，整理资料不用来回切窗口。</sub></p>
 
 ## 实测对比 Finder
 
-光说快不算数，以下是 Mac Explorer 2.0.3 与 macOS Finder 的 8 项实测对比（Apple M5 · 32GB）：
+光说快不算数，以下是 FinderExplorer 2.0.3 与 macOS Finder 的 8 项实测对比（Apple M5 · 32GB）：
 
 - **大目录秒开**：1 千文件 0.10s（Finder 0.93s），10 万文件 0.59s（Finder 1.69s）。
 - **空格预览更快**：12MP JPEG 仅 0.09s、20 页 PDF 仅 0.07s（Finder 约 0.5–0.6s）。
 - **更省内存**：整理任务结束后主进程物理内存 727 MiB，几乎只有 Finder（1,279 MiB）的一半。
 
-![Mac Explorer 2.0.3 与 Finder 实测总览：三种目录规模的打开耗时、JPEG 和 PDF 的预览耗时、图片整理步骤和窗口进出次数，以及主进程内存](.github/assets/readme-finder-benchmark.png)
+![FinderExplorer 2.0.3 与 Finder 实测总览：三种目录规模的打开耗时、JPEG 和 PDF 的预览耗时、图片整理步骤和窗口进出次数，以及主进程内存](.github/assets/readme-finder-benchmark.png)
 
 ## 主要功能
 
@@ -95,7 +95,7 @@
 
 ### 6. 按你的审美定制：背景主题、快捷键与扩展
 
-![五个使用不同背景主题的 Mac Explorer 窗口，最前方打开了文件转换菜单](.github/assets/readme-themes.webp)
+![五个使用不同背景主题的 FinderExplorer 窗口，最前方打开了文件转换菜单](.github/assets/readme-themes.webp)
 
 <p align="center"><sub>九款内置背景主题搭配浅深色磨砂玻璃，右键直接完成常用文件转换。</sub></p>
 
@@ -106,9 +106,9 @@
 
 需要 **macOS 14 或更新版本**，支持 **Apple Silicon 与 Intel**。安装包已内置运行环境，下载即用，无需额外安装 .NET。
 
-1. 打开 [最新发布页](https://github.com/3egirlsdream/Mac-Explorer/releases/latest)。
+1. 打开 [最新发布页](https://github.com/uewn/finder-Explorer/releases/latest)。
 2. 按你的 Mac 芯片下载 Apple Silicon DMG（`macos`）或 Intel DMG（`macos-intel`）（发布页也会按需提供 ZIP 包）。
-3. 打开 DMG，将 **Mac Explorer** 拖进 **Applications（应用程序）** 即可启动。
+3. 打开 DMG，将 **FinderExplorer** 拖进 **Applications（应用程序）** 即可启动。
 
 > 本文介绍当前源码包含的功能，已发布版本的具体变化以 [更新日志](CHANGELOG.md) 为准。
 
@@ -139,16 +139,16 @@
 
 文件索引、标签、评分、设置、图片识别结果和 Copilot 会话记录都保存在你的 Mac 本机，图片分析完全在本地完成。只有当你主动使用可选的照片地点解析、自己配置的 AI 服务、远程服务器或 LocalSend 时，才会连接对应服务或选定设备。
 
-Copilot 在分享文件信息、发送正文或修改文件前都会先请求你的确认。需要透明说明的是：本地保存的 Copilot API Key、SFTP 密码与私钥口令当前存储在应用本地数据库中，未做额外加密。完整说明见 [隐私政策](https://macexplorer.top/privacy/)。
+Copilot 在分享文件信息、发送正文或修改文件前都会先请求你的确认。需要透明说明的是：本地保存的 Copilot API Key、SFTP 密码与私钥口令当前存储在应用本地数据库中，未做额外加密。完整说明见 [隐私政策](https://github.com/uewn/finder-Explorer/blob/main/Assets/PrivacyPolicy.txt)。
 
 ## 开发与反馈
 
-想自己编译、打包或公证，请查看 [构建文档](doc/BUILD.md)；运行隔离测试请参考 [测试说明](AGENTS.md#自动测试)。如果遇到 Bug 或有好点子，欢迎到 [GitHub Issues](https://github.com/3egirlsdream/Mac-Explorer/issues) 提反馈，附上 macOS 版本、应用版本和复现步骤即可。
+想自己编译、打包或公证，请查看 [构建文档](doc/BUILD.md)；运行隔离测试请参考 [测试说明](AGENTS.md#自动测试)。如果遇到 Bug 或有好点子，欢迎到 [GitHub Issues](https://github.com/uewn/finder-Explorer/issues) 提反馈，附上 macOS 版本、应用版本和复现步骤即可。
 
 **QQ 交流群 `1106162306`**
 
-<img src=".github/assets/readme-qq-group.png" width="240" alt="Mac Explorer QQ 交流群二维码">
+<img src=".github/assets/readme-qq-group.png" width="240" alt="FinderExplorer QQ 交流群二维码">
 
 ## 许可证
 
-Mac Explorer 使用 [GNU GPL v3.0 或更新版本](LICENSE) 协议开源。第三方许可声明汇总在 [ThirdParty/Notices](ThirdParty/Notices/README.md)。
+FinderExplorer 使用 [GNU GPL v3.0 或更新版本](LICENSE) 协议开源。第三方许可声明汇总在 [ThirdParty/Notices](ThirdParty/Notices/README.md)。

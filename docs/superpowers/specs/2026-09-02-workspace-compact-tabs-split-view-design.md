@@ -2,7 +2,7 @@
 
 - 日期：2026-09-02
 - 状态：待实现
-- 适用项目：FKFinder / Mac Explorer
+- 适用项目：FKFinder / FinderExplorer
 
 ## 1. 背景
 

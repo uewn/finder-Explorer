@@ -46,11 +46,11 @@ Release 原生基准使用 100,000 条合成数据，视口 1,000 × 720，24 �
 
 `Tools/Performance/FastListBench/README.md` 提供原生基准的构建和运行方法。`artifacts/fast-file-list-2026-09-08/` 保存结果 JSON、顶部/中部/底部截图、测试日志和混合数据集说明；这些运行产物按仓库规则不纳入版本管理。
 
-独立试用应用位于 `bin/FastFileListQA/Mac Explorer.app`。它使用独立测试数据库，预先启用新列表，不覆盖日常运行的应用。代码的默认设置仍为关闭。
+独立试用应用位于 `bin/FastFileListQA/FinderExplorer.app`。它使用独立测试数据库，预先启用新列表，不覆盖日常运行的应用。代码的默认设置仍为关闭。
 
 ## 后续调整：立即进入目录、骨架屏与工具栏稳定
 
-最新版独立试用应用：`bin/SkeletonQA/Mac Explorer.app`，独立标识 `com.macexplorer.skeletonqa`，使用独立数据库并启用高性能列表。
+最新版独立试用应用：`bin/SkeletonQA/FinderExplorer.app`，独立标识 `com.macexplorer.skeletonqa`，使用独立数据库并启用高性能列表。
 
 - 本地目录导航先更新目标路径，再在后台验证和读取目录。自绘列表使用独立的 `IsDirectoryLoading` 状态绘制当前视口的骨架行，完成排序后的快照就绪后显示文件；骨架屏期间不读取旧行文本、不发起旧行缩略图请求，也不能点击或用方向键选中旧文件。
 - 初次进入路径时，原先同步执行的 macOS 文件夹显示名查询和磁盘空间读取已移到后台。路径栏先显示可用名称，查询结果只更新仍然对应的路径栏；磁盘空间更新也检查请求代次。
@@ -66,7 +66,7 @@ Release 原生基准使用 100,000 条合成数据，视口 1,000 × 720，24 �
 
 ## 本轮扩展：全部文件来源、分组明细与图标网格
 
-最新版独立试用应用：`bin/AllViewsQA/Mac Explorer.app`，独立标识 `com.macexplorer.allviewsqa`，数据库为 `/tmp/fkfinder-fastlist-qa-20260908/allviews.db`。试用包预先启用高性能列表；项目默认值仍为关闭，关闭后恢复原列表。
+最新版独立试用应用：`bin/AllViewsQA/FinderExplorer.app`，独立标识 `com.macexplorer.allviewsqa`，数据库为 `/tmp/fkfinder-fastlist-qa-20260908/allviews.db`。试用包预先启用高性能列表；项目默认值仍为关闭，关闭后恢复原列表。
 
 - 删除按来源和视图类型的回退限制。远程、压缩包、回收站、收藏夹、标签和 AI 真实文件沿用已有打开、权限及菜单处理；AI 虚拟文件夹绘制封面、名称与数量。远程和虚拟路径不交给本地 Quick Look，已有数据 URI 或本地缓存封面可以异步解码。
 - 新增 `FastFileListLayout`，仅为每个分组保存一段布局信息，按需计算文件位置；分组标题不加入文件数组。明细行高 30，分组标题高 32；网格单元宽 120，普通行高 116，有虚拟文件夹时为 136。滚动、绘制、命中、框选、方向键和编辑框共用坐标，快速跳转仍只绘制可见项目。
@@ -96,7 +96,7 @@ Release 原生基准使用 100,000 条合成数据，视口 1,000 × 720，24 �
 
 ## 样式对齐：沿用原列表的外观
 
-最新试用应用：`bin/ListStyleQA/Mac Explorer.app`，独立标识 `com.macexplorer.liststyleqa`，使用 `/tmp/fkfinder-fastlist-qa-20260908/list-style.db`，预先启用自绘列表。
+最新试用应用：`bin/ListStyleQA/FinderExplorer.app`，独立标识 `com.macexplorer.liststyleqa`，使用 `/tmp/fkfinder-fastlist-qa-20260908/list-style.db`，预先启用自绘列表。
 
 - 明细对齐原模板的 30 DIP 行高、一像素内缩、18 DIP 图标、列文字位置、圆角选中背景、选中描边、键盘焦点和剪切透明度。
 - 分组标题沿用原字号、半粗字重、计数颜色、分隔线和顶部 6 DIP 间距。标准字体下标题总高度为 34 DIP；放大字体时跟随原有资源变化。
@@ -129,7 +129,7 @@ Release 原生基准使用 100,000 条合成数据，视口 1,000 × 720，24 �
 
 文件名、日期、大小、类型、虚拟目录计数和重命名输入框改为共用左侧条目的 `FontWeightLight`（Light/300）资源。新旧明细、分组和网格同时生效；自绘控件的字重变化会刷新文本缓存与名称高度缓存。现有字号和字体家族继续沿用。
 
-85 项相关测试通过，覆盖字体资源、新旧布局一致性、自绘几何和列表交互；Release 构建通过。独立应用实际检查了 10,000 项目录的分组明细和分组网格文字。最新试用包为 `bin/ListWeightQA/Mac Explorer.app`，独立标识 `com.macexplorer.listweightqa`，数据库 `/tmp/fkfinder-fastlist-qa-20260908/list-weight.db`。
+85 项相关测试通过，覆盖字体资源、新旧布局一致性、自绘几何和列表交互；Release 构建通过。独立应用实际检查了 10,000 项目录的分组明细和分组网格文字。最新试用包为 `bin/ListWeightQA/FinderExplorer.app`，独立标识 `com.macexplorer.listweightqa`，数据库 `/tmp/fkfinder-fastlist-qa-20260908/list-weight.db`。
 
 ## v1.0.37：默认开启
 

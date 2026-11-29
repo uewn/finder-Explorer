@@ -26,7 +26,7 @@ class CreateDmgTests(unittest.TestCase):
         self.assertEqual(0, code)
         self.assertEqual(2, run.call_count)
         self.assertEqual(run.call_args_list[0], run.call_args_list[1])
-        self.assertEqual(["hdiutil", "create", "-volname", "Mac Explorer", "-srcfolder", "staging with spaces",
+        self.assertEqual(["hdiutil", "create", "-volname", "FinderExplorer", "-srcfolder", "staging with spaces",
                           "-ov", "-format", "UDZO", "-imagekey", "zlib-level=9", "release with spaces.dmg"],
                          run.call_args.args[0])
         sleep.assert_called_once_with(3)

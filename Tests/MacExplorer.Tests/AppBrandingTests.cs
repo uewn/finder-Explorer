@@ -46,9 +46,9 @@ public sealed class AppBrandingTests
         Assert.DoesNotContain(menu.Items.OfType<NativeMenuItem>(), item => item.Header?.Contains("Avalonia") == true);
         ((INativeMenuItemExporterEventsImplBridge)quit).RaiseClicked();
         Assert.Equal(1, quitCalls);
-        Assert.Equal(DistributionChannel.IsAppStore ? "文件资源管理器" : "Mac Explorer", AppBranding.Name);
+        Assert.Equal("FinderExplorer", AppBranding.Name);
         language.SetLanguage(AppLanguage.ChineseSimplified);
-        Assert.Equal(DistributionChannel.IsAppStore ? "文件资源管理器" : "Mac Explorer", AppBranding.Name);
+        Assert.Equal("FinderExplorer", AppBranding.Name);
     }
 
     [AvaloniaFact]

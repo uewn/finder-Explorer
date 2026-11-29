@@ -5,10 +5,10 @@
 - 新增批量处理：匹配支持 `maxSelection` 多选，一次调用接收多个同类型文件，每个输出通过 `SourcePath` 指明对应的输入文件。
 - 新增后台任务面板进度：`PluginProgress.ShowInTaskPanel` 与 `TaskTitle`，插件按需创建任务并更新进度；未声明的调用不再自动占用任务面板。
 - 执行阶段超时按文件数递增：`120 + 30 × (文件数 − 1)` 秒。
-- 配套 Mac Explorer 1.0.45，.NET 10，Avalonia 12.0.4。
+- 配套 FinderExplorer 1.0.45，.NET 10，Avalonia 12.0.4。
 
 ## 1.0.0
 
 - 首个完整 SDK：基础接口、独立窗口支持、打包工具及两个示例。
 - 支持文件匹配、配置、执行、进度、取消、账号授权和宿主试用快照。
-- 配套 Mac Explorer 1.0.44，.NET 10，Avalonia 12.0.4。
+- 配套 FinderExplorer 1.0.44，.NET 10，Avalonia 12.0.4。

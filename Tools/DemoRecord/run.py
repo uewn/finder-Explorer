@@ -83,7 +83,7 @@ def build(skip):
         info = {'CFBundleIdentifier':'com.macexplorer.demorecorder','CFBundleExecutable':'DemoNative','CFBundleName':'Demo Recorder','CFBundlePackageType':'APPL','CFBundleVersion':'1','LSUIElement':True, 'NSScreenCaptureUsageDescription':'录制隔离演示实例的功能素材。'}
         with (NATIVE.parent.parent/'Info.plist').open('wb') as f: plistlib.dump(info,f)
         command(['codesign','--force','--sign','-',str(NATIVE.parent.parent.parent)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    apps = list((TOOLS/'build/bin/MacExplorer').glob('release*/Mac Explorer.app/Contents/MacOS/MacExplorer'))
+    apps = list((TOOLS/'build/bin/MacExplorer').glob('release*/FinderExplorer.app/Contents/MacOS/MacExplorer'))
     if len(apps) != 1 or not NATIVE.exists():
         raise RuntimeError('Dedicated demo build not found; rerun without --no-build')
     app = apps[0].resolve()

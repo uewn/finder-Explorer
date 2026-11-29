@@ -15,7 +15,7 @@ class BundleBrandingTests(unittest.TestCase):
         source = plistlib.loads((pathlib.Path(__file__).parents[2] / 'Platforms/MacOS/Info.plist').read_bytes())
         for channel in ['Website', 'AppStore']:
             with self.subTest(channel=channel), tempfile.TemporaryDirectory() as temporary:
-                app = pathlib.Path(temporary) / '文件资源管理器.app'
+                app = pathlib.Path(temporary) / 'FinderExplorer.app'
                 info_path = app / 'Contents/Info.plist'
                 info_path.parent.mkdir(parents=True)
                 info_path.write_bytes(plistlib.dumps(source))

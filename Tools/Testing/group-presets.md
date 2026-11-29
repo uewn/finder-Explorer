@@ -8,9 +8,9 @@
 
 ## 2.0.1 核实结论
 
-核对基线为 Mac Explorer 2.0.1（`13449f0851de9334b9a149400a4b87415a92c818`），开发基线为 main `d3806e623c66e6f85436a37f72d60dab6aef3377`。其间两次提交为官网改动，相关应用源码一致。核对日期：2026-11-09。
+核对基线为 FinderExplorer 2.0.1（`13449f0851de9334b9a149400a4b87415a92c818`），开发基线为 main `d3806e623c66e6f85436a37f72d60dab6aef3377`。其间两次提交为官网改动，相关应用源码一致。核对日期：2026-11-09。
 
-[Issue #19](https://github.com/3egirlsdream/Mac-Explorer/issues/19) 要求固定自订布局与常用位置，核实时仍为 Open。[PR #28](https://github.com/3egirlsdream/Mac-Explorer/pull/28) 已合并，关联解决 #27；[2.0.1](https://github.com/3egirlsdream/Mac-Explorer/commit/13449f0851de9334b9a149400a4b87415a92c818) 已包含工作组状态恢复。
+[Issue #19](https://github.com/uewn/finder-Explorer/issues/19) 要求固定自订布局与常用位置，核实时仍为 Open。[PR #28](https://github.com/uewn/finder-Explorer/pull/28) 已合并，关联解决 #27；[2.0.1](https://github.com/uewn/finder-Explorer/commit/13449f0851de9334b9a149400a4b87415a92c818) 已包含工作组状态恢复。
 
 | 行为 | 原版 2.0.1 | 本修订 |
 | --- | --- | --- |
@@ -22,7 +22,7 @@
 
 `FolderWindowSession` 的 window boundaries 表示各窗口的页签归属，不是窗口坐标和宽高。分屏保存已有 `PaneLayout` 类型，不新增自由比例布局。
 
-源码入口：[原启动设置](https://github.com/3egirlsdream/Mac-Explorer/blob/13449f0851de9334b9a149400a4b87415a92c818/Views/Dialogs/SettingsDialog.axaml#L129)、[会话结构与过滤](https://github.com/3egirlsdream/Mac-Explorer/blob/13449f0851de9334b9a149400a4b87415a92c818/Services/FolderTabSession.cs)、[最后访问目录](https://github.com/3egirlsdream/Mac-Explorer/blob/13449f0851de9334b9a149400a4b87415a92c818/ViewModels/FileListViewModel.cs#L264)、[启动恢复](https://github.com/3egirlsdream/Mac-Explorer/blob/13449f0851de9334b9a149400a4b87415a92c818/Views/MainWindow.Tabs.cs)、[工作组捕获与恢复](https://github.com/3egirlsdream/Mac-Explorer/blob/13449f0851de9334b9a149400a4b87415a92c818/ViewModels/MainWindowViewModel.Groups.cs)。
+源码入口：[原启动设置](https://github.com/uewn/finder-Explorer/blob/13449f0851de9334b9a149400a4b87415a92c818/Views/Dialogs/SettingsDialog.axaml#L129)、[会话结构与过滤](https://github.com/uewn/finder-Explorer/blob/13449f0851de9334b9a149400a4b87415a92c818/Services/FolderTabSession.cs)、[最后访问目录](https://github.com/uewn/finder-Explorer/blob/13449f0851de9334b9a149400a4b87415a92c818/ViewModels/FileListViewModel.cs#L264)、[启动恢复](https://github.com/uewn/finder-Explorer/blob/13449f0851de9334b9a149400a4b87415a92c818/Views/MainWindow.Tabs.cs)、[工作组捕获与恢复](https://github.com/uewn/finder-Explorer/blob/13449f0851de9334b9a149400a4b87415a92c818/ViewModels/MainWindowViewModel.Groups.cs)。
 
 ## 界面和操作
 

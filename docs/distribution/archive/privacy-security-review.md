@@ -2,7 +2,7 @@
 
 > 历史执行与验收记录；当前构建和发布说明见 [双渠道说明](../mac-app-store.md)。
 
-> 2026-10-01 后续交付与当前状态见 [可靠性与发布保障](reliability-release-followup.md)。下文保留其原审核日期与当时事实；正式隐私政策现位于 https://3egirlsdream.github.io/Mac-Explorer/privacy/ 。
+> 2026-10-01 后续交付与当前状态见 [可靠性与发布保障](reliability-release-followup.md)。下文保留其原审核日期与当时事实；正式隐私政策现位于 https://uewn.github.io/finder-Explorer/privacy/ 。
 
 验收日期：2026-10-01。执行会话：`01a0f2cc-da41-77f0-a9f0-0227a4e22ef4`（GPT-6.1 Sol、极高）。执行会话停止后，本会话独立比较源码、检查证据，并补修持久化失败反馈。
 

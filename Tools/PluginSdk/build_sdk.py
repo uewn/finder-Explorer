@@ -50,7 +50,7 @@ def build(output):
             text = (ROOT / 'Tools/PluginSdk' / name).read_text()
             (root / name).write_text(text.replace('{{SDK_VERSION}}', ver).replace('{{MINIMUM_HOST_VERSION}}', minimum_host))
         shutil.copy2(ROOT / 'Plugins/SDK/LICENSE', root / 'LICENSE')
-        (root / 'API.md').write_text((ROOT / 'docs/plugins.md').read_text().replace('(developers/sdk.html)', '(https://3egirlsdream.github.io/Mac-Explorer/developers/sdk.html)'))
+        (root / 'API.md').write_text((ROOT / 'docs/plugins.md').read_text().replace('(developers/sdk.html)', '(https://uewn.github.io/finder-Explorer/developers/sdk.html)'))
         (root / 'sdk.json').write_text(json.dumps({'version': ver, 'apiVersion': 2, 'minimumHostVersion': minimum_host, 'dotnet': '10.0', 'avalonia': '12.0.4'}, indent=2) + '\n')
         target = output / f'MacExplorer-PluginSDK-{ver}.zip'
         with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as archive:

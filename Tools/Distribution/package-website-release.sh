@@ -75,7 +75,7 @@ package_app() {
     test "$(/usr/bin/plutil -extract CFBundleShortVersionString raw -o - "$plist")" = "$version"
 
     local staging="$work_dir/staging$suffix"
-    local app="$staging/Mac Explorer.app"
+    local app="$staging/FinderExplorer.app"
     local dmg="$work_dir/MacExplorer-$version-macos$suffix.dmg"
     local zip="$work_dir/MacExplorer-$version-macos$suffix.zip"
     mkdir "$staging"
@@ -107,7 +107,7 @@ package_app() {
     mkdir "$work_dir/mounted$suffix"
     hdiutil attach -readonly -nobrowse -mountpoint "$work_dir/mounted$suffix" "$dmg"
     mounted_image="$work_dir/mounted$suffix"
-    bash "$script_dir/verify-website-signature.sh" "$mounted_image/Mac Explorer.app"
+    bash "$script_dir/verify-website-signature.sh" "$mounted_image/FinderExplorer.app"
     test "$(readlink "$mounted_image/Applications")" = /Applications
     hdiutil detach "$mounted_image"
     mounted_image=

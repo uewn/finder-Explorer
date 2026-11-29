@@ -28,7 +28,7 @@
 ```bash
 dotnet build MacExplorer.csproj -c Debug -p:SkipMacOSReleaseDMG=true
 MACEXPLORER_WINDOW_RENDER_SMOKE=1 bash Tools/Testing/run-isolated.sh \
-  'bin/Debug/net10.0/osx-arm64/Mac Explorer.app/Contents/MacOS/MacExplorer'
+  'bin/Debug/net10.0/osx-arm64/FinderExplorer.app/Contents/MacOS/MacExplorer'
 ```
 
 独立配置下连续最大化／还原三轮，每步等待 3.5 秒，随后退出；日志位置打印在终端。检查每轮 `state-request`、`state-changed` 和 `settled-3`，确认 `nativeStatus=ok`，并比较 `native.drawableSize` 与 `native.backingSize`。这验证埋点能采集真实图层，不代表复现了用户的低概率故障。

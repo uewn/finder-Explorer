@@ -1,7 +1,7 @@
 {
   "name": "English",
-  "title": "Mac Explorer — Open-source Mac File Manager for macOS",
-  "description": "Mac Explorer is an open-source Mac file manager with split panes, vertical tabs, tab groups, gallery and quick previews, PDF & OCR search, batch rename, Git actions, SFTP and LocalSend for Apple Silicon and Intel.",
+  "title": "FinderExplorer — Open-source Mac File Manager for macOS",
+  "description": "FinderExplorer is an open-source Mac file manager with split panes, vertical tabs, tab groups, gallery and quick previews, PDF & OCR search, batch rename, Git actions, SFTP and LocalSend for Apple Silicon and Intel.",
   "skip": "Skip to content",
   "features": "Features",
   "guidesNav": "Guides",
@@ -26,12 +26,12 @@
   "faqTitle": "A few things before you start",
   "faqs": [
     [
-      "What is Mac Explorer?",
-      "Mac Explorer is an open-source Mac file manager for macOS. It brings split panes, vertical tabs, workspace groups, instant previews, content search and transfers into one window."
+      "What is FinderExplorer?",
+      "FinderExplorer is an open-source Mac file manager for macOS. It brings split panes, vertical tabs, workspace groups, instant previews, content search and transfers into one window."
     ],
     [
       "Will it affect Apple’s built-in Finder?",
-      "No. Mac Explorer runs as an independent app and never modifies or replaces Finder. You can use both side by side and uninstall anytime without touching your files."
+      "No. FinderExplorer runs as an independent app and never modifies or replaces Finder. You can use both side by side and uninstall anytime without touching your files."
     ],
     [
       "Which Macs are supported?",
@@ -46,9 +46,9 @@
       "File indexes, tags and image recognition results stay on your Mac. Optional location lookup, user-configured AI services and file transfers connect to the corresponding services or selected devices. See the privacy policy for details."
     ]
   ],
-  "endTitle": "Help improve Mac Explorer",
+  "endTitle": "Help improve FinderExplorer",
   "endText": "Found a bug or have a feature in mind? Open an issue on GitHub. To build your own plugin, start with the SDK.",
-  "guideCtaTitle": "Try Mac Explorer on your Mac",
+  "guideCtaTitle": "Try FinderExplorer on your Mac",
   "guideCtaText": "Split panes, batch rename previews and content search, all in one window.",
   "privacy": "Privacy policy",
   "feedback": "Feedback",
@@ -57,7 +57,7 @@
   "footerLine": "A file manager made for macOS.",
   "tagline": "File management. Made effortless.",
   "intro": "A file manager made for macOS. Browse, find, organize and share, all in one window.",
-  "browserAlt": "Mac Explorer file list and context menus: stacked windows with built-in background themes, project browsing, editing, moving, sharing and file conversion, including toolbar tags and the right-hand information panel",
+  "browserAlt": "FinderExplorer file list and context menus: stacked windows with built-in background themes, project browsing, editing, moving, sharing and file conversion, including toolbar tags and the right-hand information panel",
   "capabilities": [
     {
       "label": "01 / BROWSE & ORGANIZE",
@@ -194,12 +194,12 @@
     ]
   },
   "spotlightAlts": [
-    "Mac Explorer split workspace with color-coded tab groups showing two project folders side by side",
-    "Mac Explorer global quick search panel showing matching files on the left, locate buttons, and a live document preview on the right",
-    "Mac Explorer archive compression dialog with ZIP, tar.gz and tar.bz2 format choices, compression levels, and optional password encryption",
+    "FinderExplorer split workspace with color-coded tab groups showing two project folders side by side",
+    "FinderExplorer global quick search panel showing matching files on the left, locate buttons, and a live document preview on the right",
+    "FinderExplorer archive compression dialog with ZIP, tar.gz and tar.bz2 format choices, compression levels, and optional password encryption",
     [
-      "Mac Explorer menu bar file delivery and staging popover listing Downloads, Desktop, and staged items",
-      "Mac Explorer built-in Git commit history and side-by-side code diff dialog highlighting before and after changes"
+      "FinderExplorer menu bar file delivery and staging popover listing Downloads, Desktop, and staged items",
+      "FinderExplorer built-in Git commit history and side-by-side code diff dialog highlighting before and after changes"
     ]
   ]
 }

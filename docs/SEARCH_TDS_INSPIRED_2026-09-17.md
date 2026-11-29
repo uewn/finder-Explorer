@@ -1,4 +1,4 @@
-# Mac-Explorer 搜索优化实现
+# finder-Explorer 搜索优化实现
 
 ## 基线与交付范围
 
@@ -147,8 +147,8 @@ dotnet test Tests/MacExplorer.Tests/MacExplorer.Tests.csproj
 ```sh
 git switch feat/list-row-and-hash
 git switch -c feat/search-index-v2
-git apply --check /path/to/Mac-Explorer-search-optimization.diff
-git apply /path/to/Mac-Explorer-search-optimization.diff
+git apply --check /path/to/finder-Explorer-search-optimization.diff
+git apply /path/to/finder-Explorer-search-optimization.diff
 ```
 
 本补丁针对上述 cd592a5 基线。分支继续变化后，先检查而不要强制覆盖。补丁包含完整 Git blob index 信息，但三路应用仍需要本地仓库中存在相关对象。`git apply` 不会自动提交，也没有远程推送。
@@ -156,8 +156,8 @@ git apply /path/to/Mac-Explorer-search-optimization.diff
 尚未继续修改这些文件时，可以检查反向补丁后回退：
 
 ```sh
-git apply --reverse --check /path/to/Mac-Explorer-search-optimization.diff
-git apply --reverse /path/to/Mac-Explorer-search-optimization.diff
+git apply --reverse --check /path/to/finder-Explorer-search-optimization.diff
+git apply --reverse /path/to/finder-Explorer-search-optimization.diff
 ```
 
 回退源码不会删除新增的派生搜索表；旧代码忽略这些表即可。不要为了清理搜索索引删除整个 index.db，因为里面还有用户数据。

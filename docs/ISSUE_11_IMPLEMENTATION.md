@@ -45,8 +45,8 @@ Finder 标签聚合页的背景拖入仍只添加标签，不搬动文件；侧�
 在基线版本的仓库根目录执行（路径换成实际下载位置）：
 
 ```bash
-git apply --check /path/to/Mac-Explorer-issue11.diff
-git apply /path/to/Mac-Explorer-issue11.diff
+git apply --check /path/to/finder-Explorer-issue11.diff
+git apply /path/to/finder-Explorer-issue11.diff
 ```
 
 如仓库已有后续改动，先检查差异/冲突，不要覆盖自己的修改。

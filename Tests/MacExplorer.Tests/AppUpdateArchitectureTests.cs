@@ -18,7 +18,7 @@ public sealed class AppUpdateArchitectureTests
     public void OfficialAssetsFollowTheRunningArchitectureIncludingRosetta(
         Architecture architecture, string source, string expected)
     {
-        var prefix = "https://github.com/3egirlsdream/Mac-Explorer/releases/download/v1.0.55/";
+        var prefix = "https://github.com/uewn/Mac-Explorer/releases/download/v1.0.55/";
         var result = AppUpdateService.ResolveDownloadUri(
             prefix + "MacExplorer-1.0.55-" + source + "?download=1#asset", "1.0.55", architecture);
         Assert.Equal(prefix + "MacExplorer-1.0.55-" + expected + "?download=1#asset", result.AbsoluteUri);

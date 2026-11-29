@@ -20,7 +20,7 @@
 ```bash
 dotnet build MacExplorer.csproj -c Debug -p:SkipMacOSReleaseDMG=true
 MACEXPLORER_SIDEBAR_GROUPS_SMOKE=1 bash Tools/Testing/run-isolated.sh \
-  'bin/Debug/net10.0/osx-arm64/Mac Explorer.app/Contents/MacOS/MacExplorer'
+  'bin/Debug/net10.0/osx-arm64/FinderExplorer.app/Contents/MacOS/MacExplorer'
 ```
 
 新构建的 macOS 应用在独立测试目录中运行，13 项检查全部通过；检查设置按需加载、实际添加／重命名交互、四语操作名称、多页签刷新、多组独立固定、取消固定隔离及删除后原目录和内容保留。

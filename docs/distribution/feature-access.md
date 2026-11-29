@@ -39,7 +39,7 @@ bash Tools/Testing/run-tests.sh ui
 bash Tools/Testing/run-tests.sh integration --area Network --area Clipboard --area FileDrop
 dotnet build MacExplorer.csproj -c Debug -p:SkipMacOSReleaseDMG=true
 MACEXPLORER_FEATURE_ACCESS_SMOKE=1 bash Tools/Testing/run-isolated.sh \
-  'bin/Debug/net10.0/osx-arm64/Mac Explorer.app/Contents/MacOS/MacExplorer'
+  'bin/Debug/net10.0/osx-arm64/FinderExplorer.app/Contents/MacOS/MacExplorer'
 ```
 
 原生冒烟仅在 Debug、独立测试根目录及显式开关同时存在时生效。使用真实 Avalonia／macOS 窗口、真实隔离 SQLite 和文件；Apple 商品与交易为明确标注 `TEST` 的替身，**不能作为真实 StoreKit 支付验收**。结果写入隔离目录的 `feature-access/report.json` 和截图。

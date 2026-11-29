@@ -58,3 +58,6 @@ copilot.db-wal
 !.env.example
 !.env.sample
 !.env.template
+
+# Local agent workspace notes (not part of the product)
+.workbuddy/

@@ -123,7 +123,7 @@ This source package keeps the existing Avalonia UI and service architecture whil
   text inputs. It searches the app-wide FTS index, sidebar favourites and recent
   folders without running a new disk crawl for each keystroke; use arrow keys and
   Return to reveal a file or enter a folder in the active tab. Global search now
-  reuses the complete Mac Explorer search pipeline, including indexed OCR text from
+  reuses the complete FinderExplorer search pipeline, including indexed OCR text from
   images and AI-recognized text tags. Return is handled at
   the window level while the search palette is visible, so it also works when the
   query text box has keyboard focus.
@@ -190,7 +190,7 @@ dotnet build -c Debug
 On macOS, the build creates:
 
 ```text
-bin/Debug/net10.0/osx-arm64/Mac Explorer.app
+bin/Debug/net10.0/osx-arm64/FinderExplorer.app
 ```
 
 If Command Line Tools and the active macOS SDK do not match, select the full Xcode toolchain first:

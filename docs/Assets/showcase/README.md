@@ -1,6 +1,6 @@
 # 官网界面素材
 
-当前官网以 **Mac Explorer 1.0.60** 为参考，2026-10-21 从当前源码重新构建，并通过 `Tools/Testing/run-isolated.sh` 使用独立测试目录采集。原始参考图：
+当前官网以 **FinderExplorer 1.0.60** 为参考，2026-10-21 从当前源码重新构建，并通过 `Tools/Testing/run-isolated.sh` 使用独立测试目录采集。原始参考图：
 
 `outputs/pages-redesign/latest-list-1.0.60.png`（1280 × 800）。
 

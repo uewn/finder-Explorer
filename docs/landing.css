@@ -372,7 +372,7 @@ p {
   line-height: 1.5;
 }
 
-/* Interactive Showcase — faithful to real Mac Explorer BackgroundTheme presets */
+/* Interactive Showcase — faithful to real FinderExplorer BackgroundTheme presets */
 .showcase {
   flex: 1;
   min-height: 0;
@@ -505,7 +505,7 @@ p {
   background-repeat: repeat-x;
   opacity: 0.35;
 }
-/* Seamless translucent surfaces faithful to real Mac Explorer background theme mode */
+/* Seamless translucent surfaces faithful to real FinderExplorer background theme mode */
 .browser-navigation,
 .browser-toolbar {
   background: #ffffff28;
@@ -1111,7 +1111,7 @@ p {
   margin: 4px 5px;
 }
 
-/* Feature sections & faithful Mac Explorer UI spotlights */
+/* Feature sections & faithful FinderExplorer UI spotlights */
 .features {
   padding-top: 84px;
 }
@@ -1146,7 +1146,7 @@ p {
   max-width: 420px;
 }
 
-/* Real Mac Explorer Screenshot Showcase Stage */
+/* Real FinderExplorer Screenshot Showcase Stage */
 .feature-spotlight {
   margin: 0 0 38px;
   padding: clamp(14px, 2.4vw, 26px);

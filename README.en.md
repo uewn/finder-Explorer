@@ -1,42 +1,42 @@
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  <img src="Assets/appicon.svg" width="112" alt="Mac Explorer icon">
+  <img src="Assets/appicon.png" width="112" alt="FinderExplorer icon">
 </p>
 
-<h1 align="center">Mac Explorer</h1>
+<h1 align="center">FinderExplorer</h1>
 <p align="center">A file workspace for macOS — browse, search, preview, organize, and share in one window.</p>
 
 <p align="center">
-  <a href="https://github.com/3egirlsdream/Mac-Explorer/releases/latest"><img src="https://img.shields.io/github/v/release/3egirlsdream/Mac-Explorer?color=3b82f6&label=Download" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/3egirlsdream/Mac-Explorer?color=2f9e64" alt="License"></a>
+  <a href="https://github.com/uewn/finder-Explorer/releases/latest"><img src="https://img.shields.io/github/v/release/uewn/finder-Explorer?color=3b82f6&label=Download" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/uewn/finder-Explorer?color=2f9e64" alt="License"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-8b94a3" alt="macOS 14 or later">
   <img src="https://img.shields.io/badge/Apple%20Silicon%20%26%20Intel-supported-8b94a3" alt="Apple Silicon and Intel">
 </p>
 
 <p align="center">
-  <a href="https://macexplorer.top/">Website</a> ·
-  <a href="https://github.com/3egirlsdream/Mac-Explorer/releases/latest">Download</a> ·
+  <a href="https://github.com/uewn/finder-Explorer/">Website</a> ·
+  <a href="https://github.com/uewn/finder-Explorer/releases/latest">Download</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="https://macexplorer.top/privacy/">Privacy</a> ·
-  <a href="https://github.com/3egirlsdream/Mac-Explorer/issues">Feedback</a>
+  <a href="https://github.com/uewn/finder-Explorer/blob/main/Assets/PrivacyPolicy.txt">Privacy</a> ·
+  <a href="https://github.com/uewn/finder-Explorer/issues">Feedback</a>
 </p>
 
-Finding Finder a bit cramped? Mac Explorer brings split panes, instant previews, full-text and image OCR search, batch renaming, and remote/LAN file transfers into a single macOS workspace. It is a standalone app that **never modifies or replaces Finder**, so you can try it alongside Finder without affecting your files.
+Finding Finder a bit cramped? FinderExplorer brings split panes, instant previews, full-text and image OCR search, batch renaming, and remote/LAN file transfers into a single macOS workspace. It is a standalone app that **never modifies or replaces Finder**, so you can try it alongside Finder without affecting your files.
 
-![Mac Explorer workspace with tab groups and side-by-side list and icon views](.github/assets/readme-workspace.png)
+![FinderExplorer workspace with tab groups and side-by-side list and icon views](.github/assets/readme-workspace.png)
 
 <p align="center"><sub>Tab groups and split panes: list view on one side, icon grid on the other, without juggling windows.</sub></p>
 
 ## Performance vs Finder
 
-Measured across 8 everyday benchmarks comparing Mac Explorer 2.0.3 against macOS Finder (Apple M5 · 32 GB):
+Measured across 8 everyday benchmarks comparing FinderExplorer 2.0.3 against macOS Finder (Apple M5 · 32 GB):
 
 - **Faster on large folders**: 0.10 s for 1,000 files (Finder: 0.93 s), and 0.59 s for 100,000 files (Finder: 1.69 s).
 - **Near-instant Space preview**: 0.09 s for a 12 MP JPEG and 0.07 s for a 20-page PDF (Finder: ~0.5–0.6 s).
 - **Lower memory footprint**: 727 MiB physical footprint after organizing tasks, nearly half of Finder's 1,279 MiB.
 
-![Benchmark overview comparing Mac Explorer 2.0.3 and Finder across folder open times, JPEG and PDF preview times, photo organization steps, and memory footprint](.github/assets/readme-finder-benchmark.png)
+![Benchmark overview comparing FinderExplorer 2.0.3 and Finder across folder open times, JPEG and PDF preview times, photo organization steps, and memory footprint](.github/assets/readme-finder-benchmark.png)
 
 ## Features
 
@@ -95,7 +95,7 @@ Measured across 8 everyday benchmarks comparing Mac Explorer 2.0.3 against macOS
 
 ### 6. Make It Yours: Themes, Shortcuts & Extensions
 
-![Five Mac Explorer windows in different background themes, with a file conversion menu open in front](.github/assets/readme-themes.webp)
+![Five FinderExplorer windows in different background themes, with a file conversion menu open in front](.github/assets/readme-themes.webp)
 
 <p align="center"><sub>Nine built-in background themes with frosted glass surfaces, shown with the right-click conversion menu.</sub></p>
 
@@ -106,9 +106,9 @@ Measured across 8 everyday benchmarks comparing Mac Explorer 2.0.3 against macOS
 
 Requires **macOS 14 or later** on **Apple Silicon or Intel**. Downloads bundle the runtime — no separate .NET installation is required.
 
-1. Open the [latest release](https://github.com/3egirlsdream/Mac-Explorer/releases/latest).
+1. Open the [latest release](https://github.com/uewn/finder-Explorer/releases/latest).
 2. Download the Apple Silicon DMG (`macos`) or Intel DMG (`macos-intel`) for your Mac (ZIP builds are also listed when available).
-3. Open the DMG and drag **Mac Explorer** into **Applications**.
+3. Open the DMG and drag **FinderExplorer** into **Applications**.
 
 > This overview reflects the current source code. See the [changelog](CHANGELOG.md) for what is included in each published release.
 
@@ -139,16 +139,16 @@ Rebind supported commands anytime in **Settings → Shortcuts**.
 
 File indexes, tags, ratings, settings, image analysis results, and Copilot history stay local on your Mac, and image recognition runs on-device. External connections are only made when you opt into photo place-name lookup, configure your own AI provider, connect to a remote server, or transfer files with LocalSend.
 
-Copilot asks for confirmation before sharing file details, sending file contents, or modifying files. For full transparency: saved Copilot API keys, SFTP passwords, and private-key passphrases are currently stored in the local application database without additional encryption. See the [privacy policy](https://macexplorer.top/privacy/) for full details.
+Copilot asks for confirmation before sharing file details, sending file contents, or modifying files. For full transparency: saved Copilot API keys, SFTP passwords, and private-key passphrases are currently stored in the local application database without additional encryption. See the [privacy policy](https://github.com/uewn/finder-Explorer/blob/main/Assets/PrivacyPolicy.txt) for full details.
 
 ## Development & Feedback
 
-See the [build guide](doc/BUILD.md) for compiling, packaging, signing, and notarization, and [testing instructions](AGENTS.md#自动测试) for isolated app tests. To report a bug or suggest a feature, open a [GitHub Issue](https://github.com/3egirlsdream/Mac-Explorer/issues) with your macOS version, app version, and steps to reproduce.
+See the [build guide](doc/BUILD.md) for compiling, packaging, signing, and notarization, and [testing instructions](AGENTS.md#自动测试) for isolated app tests. To report a bug or suggest a feature, open a [GitHub Issue](https://github.com/uewn/finder-Explorer/issues) with your macOS version, app version, and steps to reproduce.
 
 **QQ group `1106162306`**
 
-<img src=".github/assets/readme-qq-group.png" width="240" alt="QR code for the Mac Explorer QQ group">
+<img src=".github/assets/readme-qq-group.png" width="240" alt="QR code for the FinderExplorer QQ group">
 
 ## License
 
-Mac Explorer is licensed under [GNU GPL v3.0 or later](LICENSE). Third-party notices are listed in [ThirdParty/Notices](ThirdParty/Notices/README.md).
+FinderExplorer is licensed under [GNU GPL v3.0 or later](LICENSE). Third-party notices are listed in [ThirdParty/Notices](ThirdParty/Notices/README.md).

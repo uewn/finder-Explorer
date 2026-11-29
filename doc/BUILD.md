@@ -14,7 +14,7 @@
 ```bash
 dotnet restore
 dotnet build -c Debug
-open "bin/Debug/net10.0/osx-arm64/Mac Explorer.app"
+open "bin/Debug/net10.0/osx-arm64/FinderExplorer.app"
 ```
 
 ## Release 自包含打包
@@ -29,7 +29,7 @@ dotnet publish -c Release
 
 | 文件 | 路径 |
 |------|------|
-| .app 包 | `bin/Release/net10.0/osx-arm64/Mac Explorer.app` |
+| .app 包 | `bin/Release/net10.0/osx-arm64/FinderExplorer.app` |
 | .dmg 镜像 | `bin/Release/net10.0/osx-arm64/MacExplorer-{Version}-macos.dmg` |
 
 关键配置（`MacExplorer.csproj`）：
@@ -70,8 +70,8 @@ dotnet publish -c Release
 WEBSITE_SIGNING_IDENTITY='Developer ID Application: XinJi Jiang (AXBYDPHN88)' \
 WEBSITE_NOTARY_PROFILE='MacExplorer' \
 bash Tools/Distribution/package-website-release.sh 2.0.13 ./dist \
-  'bin/Release/net10.0/osx-arm64/Mac Explorer.app' \
-  'bin/Release/net10.0/osx-x64/Mac Explorer.app'
+  'bin/Release/net10.0/osx-arm64/FinderExplorer.app' \
+  'bin/Release/net10.0/osx-x64/FinderExplorer.app'
 ```
 
 脚本逐个签名原生文件和应用包，将 DMG 送交 Apple 公证，再为 DMG 及 ZIP 内的应用装订票据。主程序启用 Hardened Runtime 和库签名验证。第三方插件通过独立工作进程加载原生依赖。发版前可用独立 macOS 用户或虚拟机检查首次换签和后续升级，分别对照「文件与文件夹」「照片」或实际遇到的系统权限。
@@ -117,7 +117,7 @@ SVG 源文件：`Assets/appicon.svg`（1024×1024 透明画布，居中的 824×
 ```bash
 dotnet restore
 dotnet build -c Debug
-open "bin/Debug/net10.0/osx-arm64/Mac Explorer.app"
+open "bin/Debug/net10.0/osx-arm64/FinderExplorer.app"
 ```
 
 ## Release Self-Contained Build
@@ -132,7 +132,7 @@ Build outputs:
 
 | File | Path |
 |------|------|
-| .app bundle | `bin/Release/net10.0/osx-arm64/Mac Explorer.app` |
+| .app bundle | `bin/Release/net10.0/osx-arm64/FinderExplorer.app` |
 | .dmg disk image | `bin/Release/net10.0/osx-arm64/MacExplorer-{Version}-macos.dmg` |
 
 Key settings (`MacExplorer.csproj`):
@@ -173,8 +173,8 @@ To package locally, build Release apps for both architectures with `-p:SkipMacOS
 WEBSITE_SIGNING_IDENTITY='Developer ID Application: XinJi Jiang (AXBYDPHN88)' \
 WEBSITE_NOTARY_PROFILE='MacExplorer' \
 bash Tools/Distribution/package-website-release.sh 2.0.13 ./dist \
-  'bin/Release/net10.0/osx-arm64/Mac Explorer.app' \
-  'bin/Release/net10.0/osx-x64/Mac Explorer.app'
+  'bin/Release/net10.0/osx-arm64/FinderExplorer.app' \
+  'bin/Release/net10.0/osx-x64/FinderExplorer.app'
 ```
 
 The script signs native code and the app, submits the DMG to Apple for notarization, and staples the tickets to the DMG and the app inside the ZIP. The main app uses Hardened Runtime with library validation. Third-party plug-ins load their native dependencies in a separate worker executable. Use a dedicated macOS account or VM to check permission behavior during the identity transition and a later same-identity upgrade.

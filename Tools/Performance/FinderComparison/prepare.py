@@ -67,7 +67,7 @@ with sqlite3.connect(db) as con:
  con.executemany('INSERT INTO app_settings VALUES (?,?)',settings.items())
 (OUT/'data').mkdir(exist_ok=True)
 (OUT/'data/fixture-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
-exe=OUT/'source/release/Mac Explorer.app/Contents/MacOS/MacExplorer'
+exe=OUT/'source/release/FinderExplorer.app/Contents/MacOS/MacExplorer'
 log=(OUT/'source/isolated-app.log').open('w')
 p=subprocess.Popen([str(exe)],stdout=log,stderr=subprocess.STDOUT)
 identity={'root':str(root),'token':token,'pid':p.pid,'executable':str(exe),'desktopBackground':str(root/'background.jpg'),'rect':[0,0,1440,810]}

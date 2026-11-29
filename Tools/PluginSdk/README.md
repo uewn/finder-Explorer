@@ -1,9 +1,9 @@
-# Mac Explorer Plugin SDK
+# FinderExplorer Plugin SDK
 
 ## 环境
 
 - 构建插件：.NET SDK 10.0。首次还原需要联网下载 Avalonia 等依赖。
-- 安装运行：Mac Explorer {{MINIMUM_HOST_VERSION}} 或更新的兼容版本；首版示例面向 macOS Apple Silicon。
+- 安装运行：FinderExplorer {{MINIMUM_HOST_VERSION}} 或更新的兼容版本；首版示例面向 macOS Apple Silicon。
 - 本 SDK 为 {{SDK_VERSION}}，支持插件 API v1 / v2；窗口 SDK 使用 Avalonia 12.0.4。SDK 包版本不等于协议版本。
 
 ## 五分钟开始
@@ -15,7 +15,7 @@ dotnet build examples/SimplePlugin/SimplePlugin.csproj -c Release --configfile N
 dotnet tools/MacExplorer.PluginPack.dll examples/SimplePlugin/bin/Release/net10.0 SimplePlugin.mexplug
 ```
 
-在 Mac Explorer 的设置 → 插件中安装生成的包。右键本地 `.txt` 文件，选择“文本副本示例 → 生成文本副本”。
+在 FinderExplorer 的设置 → 插件中安装生成的包。右键本地 `.txt` 文件，选择“文本副本示例 → 生成文本副本”。
 
 窗口及试用示例：
 
@@ -42,6 +42,6 @@ dotnet tools/MacExplorer.PluginPack.dll examples/AccountPlugin/bin/Release/net10
 
 ## 许可与兼容
 
-SDK、示例及打包工具采用 MIT。第三方依赖保留各自许可证，见 THIRD-PARTY-NOTICES.md。Mac Explorer 主程序保持其原有许可证。
+SDK、示例及打包工具采用 MIT。第三方依赖保留各自许可证，见 THIRD-PARTY-NOTICES.md。FinderExplorer 主程序保持其原有许可证。
 
 SDK 1.x 的程序集标识保持 1.0.0.0；公开 API 的破坏性修改必须升级 SDK 主版本并同步宿主兼容策略。宿主提供 SDK 和 Avalonia 运行时，插件不得要求宿主未支持的 API 或不兼容的 Avalonia 版本。

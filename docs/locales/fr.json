@@ -1,7 +1,7 @@
 {
   "name": "Français",
-  "title": "Mac Explorer — Gestionnaire de fichiers Mac libre pour macOS",
-  "description": "Mac Explorer est un gestionnaire de fichiers Mac libre : volets multiples, onglets verticaux, groupes d’onglets, galerie et aperçu rapide, recherche PDF/OCR, renommage par lots, Git, SFTP et LocalSend.",
+  "title": "FinderExplorer — Gestionnaire de fichiers Mac libre pour macOS",
+  "description": "FinderExplorer est un gestionnaire de fichiers Mac libre : volets multiples, onglets verticaux, groupes d’onglets, galerie et aperçu rapide, recherche PDF/OCR, renommage par lots, Git, SFTP et LocalSend.",
   "skip": "Aller au contenu",
   "features": "Fonctions",
   "guidesNav": "Guides",
@@ -26,12 +26,12 @@
   "faqTitle": "Quelques réponses avant de commencer",
   "faqs": [
     [
-      "Qu’est-ce que Mac Explorer ?",
-      "Mac Explorer est un gestionnaire de fichiers Mac libre pour macOS. Il réunit volets multiples, onglets verticaux, groupes d’onglets, aperçus rapides, recherche et transferts dans une seule fenêtre."
+      "Qu’est-ce que FinderExplorer ?",
+      "FinderExplorer est un gestionnaire de fichiers Mac libre pour macOS. Il réunit volets multiples, onglets verticaux, groupes d’onglets, aperçus rapides, recherche et transferts dans une seule fenêtre."
     ],
     [
       "Est-ce que cela modifie le Finder intégré ?",
-      "Non. Mac Explorer est une application indépendante qui ne modifie ni ne remplace le Finder. Vous pouvez utiliser les deux ensemble et désinstaller à tout moment sans toucher à vos fichiers."
+      "Non. FinderExplorer est une application indépendante qui ne modifie ni ne remplace le Finder. Vous pouvez utiliser les deux ensemble et désinstaller à tout moment sans toucher à vos fichiers."
     ],
     [
       "Quels Mac sont compatibles ?",
@@ -46,9 +46,9 @@
       "Les index, étiquettes et résultats de reconnaissance d’images restent sur votre Mac. La géolocalisation facultative, les services d’IA configurés et les transferts contactent les services ou appareils choisis. Consultez la politique de confidentialité."
     ]
   ],
-  "endTitle": "Contribuer à Mac Explorer",
+  "endTitle": "Contribuer à FinderExplorer",
   "endText": "Un bug ou une idée de fonction ? Ouvrez une issue sur GitHub. Pour créer votre propre extension, commencez par le SDK.",
-  "guideCtaTitle": "Essayer Mac Explorer sur Mac",
+  "guideCtaTitle": "Essayer FinderExplorer sur Mac",
   "guideCtaText": "Volets scindés, renommage par lots et recherche de texte dans une seule fenêtre.",
   "privacy": "Confidentialité",
   "feedback": "Signaler un problème",
@@ -57,7 +57,7 @@
   "footerLine": "Un gestionnaire de fichiers conçu pour macOS.",
   "tagline": "La gestion de fichiers, en toute simplicité.",
   "intro": "Un gestionnaire de fichiers pour macOS. Explorer, trouver, organiser et partager dans une seule fenêtre.",
-  "browserAlt": "Liste de fichiers et menus contextuels de Mac Explorer : fenêtres superposées avec thèmes intégrés, navigation, édition, déplacement, partage et conversion de fichiers, avec étiquettes dans la barre d’outils et panneau d’informations à droite",
+  "browserAlt": "Liste de fichiers et menus contextuels de FinderExplorer : fenêtres superposées avec thèmes intégrés, navigation, édition, déplacement, partage et conversion de fichiers, avec étiquettes dans la barre d’outils et panneau d’informations à droite",
   "capabilities": [
     {
       "label": "01 / EXPLORER ET ORGANISER",
@@ -194,12 +194,12 @@
     ]
   },
   "spotlightAlts": [
-    "Espace de travail scindé de Mac Explorer avec groupes d’onglets colorés affichant deux dossiers côte à côte",
-    "Panneau de recherche rapide globale de Mac Explorer affichant les résultats à gauche, les boutons de localisation et l’aperçu en direct à droite",
-    "Fenêtre de compression de Mac Explorer proposant les formats ZIP, tar.gz et tar.bz2, le niveau de compression et le chiffrement par mot de passe",
+    "Espace de travail scindé de FinderExplorer avec groupes d’onglets colorés affichant deux dossiers côte à côte",
+    "Panneau de recherche rapide globale de FinderExplorer affichant les résultats à gauche, les boutons de localisation et l’aperçu en direct à droite",
+    "Fenêtre de compression de FinderExplorer proposant les formats ZIP, tar.gz et tar.bz2, le niveau de compression et le chiffrement par mot de passe",
     [
-      "Zone de dépôt et fichiers dans la barre des menus de Mac Explorer regroupant Téléchargements, Bureau et éléments prêts",
-      "Fenêtre d’historique Git et de comparaison côte à côte de Mac Explorer mettant en évidence les modifications"
+      "Zone de dépôt et fichiers dans la barre des menus de FinderExplorer regroupant Téléchargements, Bureau et éléments prêts",
+      "Fenêtre d’historique Git et de comparaison côte à côte de FinderExplorer mettant en évidence les modifications"
     ]
   ]
 }

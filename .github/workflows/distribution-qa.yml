@@ -91,7 +91,7 @@ jobs:
         env:
           CHANNEL: ${{ matrix.channel }}
         run: |
-          bundle_name='Mac Explorer.app'
+          bundle_name='FinderExplorer.app'
           if [[ "$CHANNEL" == AppStore ]]; then bundle_name='文件资源管理器.app'; fi
           app=$(find "$RUNNER_TEMP/build-$CHANNEL/bin/MacExplorer" -type d -name "$bundle_name" | head -n 1)
           test -n "$app"

@@ -49,7 +49,7 @@ Paramiko 5.0.0 在本次隔离目录生成 ECDSA 加密／未加密客户端私�
 
 ## 正式隐私政策与官网部署
 
-正式页面：[https://3egirlsdream.github.io/Mac-Explorer/privacy/](https://3egirlsdream.github.io/Mac-Explorer/privacy/)，首页页脚有独立入口。隐私联系人使用用户提供的 `xulezuo@hotmail.com`，没有编造主体身份。页面说明本地索引／OCR／图像分析、目录授权、Apple 地点解析、Copilot、SFTP、LocalSend、更新与插件市场、插件、网站托管、保存／删除和联系途径；区分许可撤回与已发出请求，未宣称第三方统一保留期限。插件说明明确其继承宿主权限，未承诺不存在的独立文件沙盒。
+正式页面：[https://uewn.github.io/finder-Explorer/privacy/](https://uewn.github.io/finder-Explorer/privacy/)，首页页脚有独立入口。隐私联系人使用用户提供的 `xulezuo@hotmail.com`，没有编造主体身份。页面说明本地索引／OCR／图像分析、目录授权、Apple 地点解析、Copilot、SFTP、LocalSend、更新与插件市场、插件、网站托管、保存／删除和联系途径；区分许可撤回与已发出请求，未宣称第三方统一保留期限。插件说明明确其继承宿主权限，未承诺不存在的独立文件沙盒。
 
 应用默认 URL、程序集政策入口、随包 `PrivacyPolicy.txt` 和 Info.plist 的 PrivacyPolicyURL 同步。历史草案保留为源代码历史，当前应用不再将其作为政策。
 

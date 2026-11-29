@@ -2,7 +2,7 @@
 
 > 历史执行与验收记录；当前构建和发布说明见 [双渠道说明](../mac-app-store.md)。
 
-> 2026-10-01 后续交付与当前状态见 [可靠性与发布保障](reliability-release-followup.md)。下文保留其原审核日期与当时事实；正式隐私政策现位于 https://3egirlsdream.github.io/Mac-Explorer/privacy/ 。
+> 2026-10-01 后续交付与当前状态见 [可靠性与发布保障](reliability-release-followup.md)。下文保留其原审核日期与当时事实；正式隐私政策现位于 https://uewn.github.io/finder-Explorer/privacy/ 。
 
 **结论：主要公共改造和渠道限制已落地，独立补修及本机针对性验证通过；正式上架验收尚未全部完成。**
 
@@ -40,8 +40,8 @@
 最终 Release app：
 
 ```text
-/private/tmp/fkfinder-independent-website/bin/MacExplorer/release_osx-arm64/Mac Explorer.app
-/private/tmp/fkfinder-independent-store/bin/MacExplorer/release_osx-arm64/Mac Explorer.app
+/private/tmp/fkfinder-independent-website/bin/MacExplorer/release_osx-arm64/FinderExplorer.app
+/private/tmp/fkfinder-independent-store/bin/MacExplorer/release_osx-arm64/FinderExplorer.app
 ```
 
 执行会话原有的完整回归 **1201 项、0 失败、2 跳过、1 未执行**及补充测试记录已核对，发生在上述独立补修之前，不能称为补修后重跑的完整回归。其真实沙盒测试日志 `/private/tmp/fkfinder-sandbox-native-pipeline.log` 显示 1 项通过，临时输出中有 TXT→DOCX→PDF、PDF 提取及 OCR 4826 的对应验证；原生 UI 操作记录和 `/private/tmp/fkfinder-test.Fja0uM` 中的源文件/空目标目录与复制、重命名、废纸篓验收记录相符。本轮核对这些原有证据，没有再次运行原生 UI 或真实沙盒流水线。原生帮助程序与 UI 代码没有在本轮补修中变更。

@@ -37,7 +37,7 @@ bash Tools/Testing/run-isolated.sh \
 ```bash
 dotnet build MacExplorer.csproj -c Debug -p:SkipMacOSReleaseDMG=true
 MACEXPLORER_FOLDER_RENDER_SOAK=1 bash Tools/Testing/run-isolated.sh \
-  'bin/Debug/net10.0/osx-arm64/Mac Explorer.app/Contents/MacOS/MacExplorer'
+  'bin/Debug/net10.0/osx-arm64/FinderExplorer.app/Contents/MacOS/MacExplorer'
 ```
 
 仅 Debug 且隔离模式可用。在本次测试目录创建 120 个相册，持续至少 10 分钟反复新建页签、切换三种样式、缩放、滚动、关闭页签。每轮记录托管内存、总分配、GC、RSS、physical footprint、材质缓存和已关闭对象弱引用；随后空闲 65 秒，另记强制回收前后结果。工作负载期间不强制 GC，回收后的下降不能替代运行中趋势。结果位于打印出的测试根目录 `folder-render-soak`。

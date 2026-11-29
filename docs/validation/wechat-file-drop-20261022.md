@@ -17,7 +17,7 @@
 
 16:16:36–16:16:47，重启后再次真实拖入六次，全部 `status=2, error=null`，0 次复制失败；实际保存两个 JPEG、一个 PNG（分别保存到根目录和隔离的 Pictures 目录）、HTML 与 PDF。所有图片解码成功；HTML 与 PDF 的 SHA-256 与重启前完全一致，书签记录也保持一致。用户确认直接保存，未重复弹出授权。日志和落盘样本中没有 ZIP，因此本轮重启验收只报告实际覆盖的上述类型；历史 ZIP 成功另见后文。
 
-完成后只读检查系统设置中独立的 `Mac Explorer Drop Folder Test` 条目，微信访问开关仍为 **off**。本轮没有开启该开关、完全磁盘访问或修改 TCC 数据库；保存依赖用户选择文件夹及书签恢复的访问能力。
+完成后只读检查系统设置中独立的 `FinderExplorer Drop Folder Test` 条目，微信访问开关仍为 **off**。本轮没有开启该开关、完全磁盘访问或修改 TCC 数据库；保存依赖用户选择文件夹及书签恢复的访问能力。
 
 已确认的前置证据：另一个未授微信数据访问的独立原生探针，选择单个 ZIP 后由 NSCocoaErrorDomain 257／底层 EPERM 转为读取成功，保存 21,592,150 字节。用户确认已选择并授权保存。该结果验证系统文件选择授权可用，但不代替文件夹授权与完整应用流程验收。
 
@@ -65,7 +65,7 @@ authValue=0, authReason=5
 - [ChromeDevTools 已确认 issue #3089](https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/3089)：相同 OS 版本及 build、相同 `SystemPolicyAppDataDetailed` 无提示拒绝。报告通过“文件与文件夹”中针对被访问 App 的单独授权恢复访问。这是相关证据，尚非本项目授权后实测结论。
 - [Apple DTS：访问其他 App 容器](https://developer.apple.com/forums/thread/768040?answerId=813217022)：MAC 限制与沙箱作用域不同；用户通过系统文件选择面板选择具体文件时可以取得对应文件访问能力。Finder 具有不同的系统权限，不能据其成功推断第三方应用也有相同访问能力。
 
-用户已允许仅为该测试包启用微信数据访问。系统最初无法解析 `/private/tmp` 内测试包的应用 URL，界面只有其他同名条目。一次误匹配曾开启正式版的微信权限，核对授权日志后已立即恢复关闭。随后将同一已签名测试包放入用户 Applications 目录并注册，系统出现独立的 `Mac Explorer Drop Test` 条目。
+用户已允许仅为该测试包启用微信数据访问。系统最初无法解析 `/private/tmp` 内测试包的应用 URL，界面只有其他同名条目。一次误匹配曾开启正式版的微信权限，核对授权日志后已立即恢复关闭。随后将同一已签名测试包放入用户 Applications 目录并注册，系统出现独立的 `FinderExplorer Drop Test` 条目。
 
 15:23:13 虽然权限开关写入 `Allowed (System Set)`，15:27:35 的真实拖放仍失败。详细 TCC 日志证实，此次仍在对比旧 `cdhash 684058…` 与当前 Developer ID requirement，校验失败后返回 `Denied (Service Policy)`。因此单纯切换开关不足以修复旧签名记录。
 

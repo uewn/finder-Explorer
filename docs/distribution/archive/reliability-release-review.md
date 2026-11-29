@@ -36,11 +36,11 @@
 - 正式预检 3 项 Python 测试通过（`...-preflight.log`）。QA 包进入 PKG 流程被明确拒绝，未生成 PKG，原因是实际商店标识尚未配置（`...-pkg-rejection.log`）。拒绝条件验证不等于正式 PKG 成功验收。
 - 执行会话之前两渠道各 Total 105、全部通过（`/private/tmp/fkfinder-reliability-logs/tests-website-final.log`、`tests-store-final.log`）。这是补修前的完整记录；本次按改动风险复跑 42 项，没有将旧 105 项计作最新全量重跑。
 
-最终产物：`/private/tmp/fkfinder-reliability-website/bin/MacExplorer/release_osx-arm64/Mac Explorer.app`、`/private/tmp/fkfinder-reliability-store/bin/MacExplorer/release_osx-arm64/Mac Explorer.app`。临时证据可能被系统清理，本记录保留结果及复现路径。
+最终产物：`/private/tmp/fkfinder-reliability-website/bin/MacExplorer/release_osx-arm64/FinderExplorer.app`、`/private/tmp/fkfinder-reliability-store/bin/MacExplorer/release_osx-arm64/FinderExplorer.app`。临时证据可能被系统清理，本记录保留结果及复现路径。
 
 ## 官网正式政策
 
-地址：[https://3egirlsdream.github.io/Mac-Explorer/privacy/](https://3egirlsdream.github.io/Mac-Explorer/privacy/)，联系邮箱 `xulezuo@hotmail.com`。
+地址：[https://uewn.github.io/finder-Explorer/privacy/](https://uewn.github.io/finder-Explorer/privacy/)，联系邮箱 `xulezuo@hotmail.com`。
 
 网站提交 `aed0f854c6ef0e6c5f6f013ee862d49f5fb87c35` 仅含首页和政策 HTML/CSS/JS；后续 `d6586243ffe1c290032a53134f3b02d20abff530` 仅更正政策 HTML 的插件权限边界。独立查询 Pages 最新构建：后一个提交、`status=built`、error 为空，更新时间 `2026-09-30T17:28:08Z`。
 

@@ -37,7 +37,7 @@ Store 启动器先初始化 AppKit，再通过与 [.NET standalone apphost 相�
    --artifacts-path /private/tmp/fkfinder-store-build -p:SkipMacOSReleaseDMG=true \
    -p:DistributionChannel=AppStore -p:AppStoreBundleId=com.example.product.store
 
-python3 Tools/Distribution/verify-bundle.py '/absolute/path/Mac Explorer.app' AppStore
+python3 Tools/Distribution/verify-bundle.py '/absolute/path/FinderExplorer.app' AppStore
 ```
 
 正式构建再设置 `MacOSSigningIdentity`、`MacOSTeamIdentifier` 和 `AppStoreProvisioningProfile`。`sign-app.sh` 从内部原生文件逐个签名，最后签主包并 strict 校验。Store 主程序只有 sandbox、用户所选读写、app-scope bookmark、网络客户端/服务端和 allow-jit 权限；帮助程序只有 sandbox + inherit。没有临时例外、关闭库验证或 unsigned-executable-memory 权限。
@@ -52,7 +52,7 @@ python3 Tools/Distribution/verify-bundle.py '/absolute/path/Mac Explorer.app' Ap
 - 原生 Store arm64 应用：经 `run-isolated.sh` 启动新 `.app/Contents/MacOS/MacExplorer`，系统 NSOpenPanel 仅授予临时目录。已验证启动、导航、授权设置、浅/深色、真实复制、公开原生移到废纸篓、生成 DNG 缩略图/内容预览及公开 Quick Look 面板。早期测试目录 `/private/tmp/fkfinder-test.ONhazD`。复制走查发现 `/private/tmp` 与 `/tmp` 的现有/新路径差异，已修复并加入原生路径回归。
 - 最终干净构建的原生复核：`/private/tmp/fkfinder-test.Fja0uM`，真实复制单文件到新目标、重命名为 `renamed.txt`、确认移到废纸篓，目标目录为空且所有源文件保留；设置内移除授权后重新通过 NSOpenPanel 授予同一根目录成功。浅/深色及 780px 最小宽度下，授权路径、移除和选择按钮完整可见。日志 `/private/tmp/fkfinder-store-ui-final.log`。关闭后自动化观察意外重新启动了 QA 身份的测试应用，立即终止该进程；此次非隔离重启不计为验收证据。
 - 菜单诊断确认右键事件和 `ContextMenu.IsOpen` 正常；当前自动化接口无法读取该独立 native popup，未宣称完成菜单内转换点击验收。临时诊断代码已移除。
-- 四份官网/Store × arm64/x64 包：构建零错误；严格签名、24 个原生文件的架构与 deployment target、包布局和 Store helper entitlements 已检查。对应 `/private/tmp/fkfinder-final-{website,store}-{arm,intel}-audit.json`。最终输出位于 `/private/tmp/fkfinder-clean-{website,store}-{arm,intel}/bin/MacExplorer/debug_osx-{arm64,x64}/Mac Explorer.app`，对应记录以这些文件为准。arm64 测试项目构建各 482 个警告，x64 主项目构建各 34 个警告，均为 0 错误。
+- 四份官网/Store × arm64/x64 包：构建零错误；严格签名、24 个原生文件的架构与 deployment target、包布局和 Store helper entitlements 已检查。对应 `/private/tmp/fkfinder-final-{website,store}-{arm,intel}-audit.json`。最终输出位于 `/private/tmp/fkfinder-clean-{website,store}-{arm,intel}/bin/MacExplorer/debug_osx-{arm64,x64}/FinderExplorer.app`，对应记录以这些文件为准。arm64 测试项目构建各 482 个警告，x64 主项目构建各 34 个警告，均为 0 错误。
 - 用户已明确不做 Intel 测试，最终验收以 arm64 为准。此前 x64 构建/包检查仅保留为产物记录，没有 Intel 运行验收。没有修改或复用真实用户的数据库、收藏、桌面或文稿；隔离临时目录与日志保留供复核。
 
 所有默认路径测试和原生 QA 均使用 `bash Tools/Testing/run-isolated.sh <可执行文件> [参数]`。当前新增的 `StoreSandboxNativePipelineTests` 仅在签名 Store 沙盒并授予隔离根时执行，普通回归会明确跳过；真实沙盒执行已通过：1 项，零失败/跳过，14.533 秒；临时 QA 测试宿主使用相同 Store entitlements、公开 apphost 启动入口及随包签名帮助程序，经 NSOpenPanel 授予 `/private/tmp/fkfinder-test.P7VwFE`，实际完成 TXT→DOCX→PDF、PDF 文字提取和 PNG OCR，断言识别到 4826 且源文件不变。日志 `/private/tmp/fkfinder-sandbox-native-pipeline.log`；输出保留在该目录 `native-pipeline`。QA 测试宿主仅用于测试，不属于提交包。

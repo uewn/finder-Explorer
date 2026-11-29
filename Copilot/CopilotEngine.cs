@@ -406,7 +406,7 @@ public sealed class CopilotEngine : IDisposable
         NewSession();
     }
 
-    [Description("搜索 Mac Explorer 可用能力目录，返回稳定 ID、影响和确认要求。已知 ID 请直接调用 DescribeCapability。")]
+    [Description("搜索 FinderExplorer 可用能力目录，返回稳定 ID、影响和确认要求。已知 ID 请直接调用 DescribeCapability。")]
     internal string SearchCapabilities([Description("功能关键词；多个词以空格分隔，匹配任一词；空字符串列出全部") ] string query)
     {
         query ??= string.Empty;
