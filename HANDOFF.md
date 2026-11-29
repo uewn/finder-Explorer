@@ -8,7 +8,7 @@
 - **是什么**：macOS 图形文件管理器（Finder 替代品），.NET 10 + Avalonia 11，发布用 NativeAOT。
 - **来源**：fork 自 [3egirlsdream/Mac-Explorer](https://github.com/3egirlsdream/Mac-Explorer)，本仓库叫 FinderExplorer。
 - **定制范围**：产品改名、换图标、右键打开终端、精简关于页、断开上游更新源。核心文件管理器逻辑一行没动。
-- **当前版本**：`MacExplorer.csproj` 的 `<Version>`，目前 2.0.17。
+- **当前版本**：`MacExplorer.csproj` 的 `<Version>`，目前 2.1.0。
 
 ## 1. 新机器环境准备
 
@@ -138,6 +138,13 @@ bash Tools/Distribution/publish-gitee-release.sh          # 打 tag、建 releas
 > 注意：应用内的「检查更新」目前是关闭状态（`AppUpdateService` 的 `versionFeed` 传 null）。
 > 如果你想让 App 自动检查 Gitee 上的新版本，需要额外搭一个返回版本 JSON 的接口，
 > 再把 URI 传给 `AppUpdateService` 构造函数。Gitee 的 release API 不能直接用。
+
+**仓库可见性**：仓库当前是私有的，release 里的 DMG 链接直接访问会返回 403，
+必须登录 Gitee 才能下载。如果只在自己的几台 Mac 之间用，这说明足够了；
+若要分享给别人，把仓库改成公开即可。
+
+**版本号与 tag**：`v2.0.x` 这些 tag 属于上游，指向改名前的提交，不要复用。
+本地发版用 `v2.1.x` 起，由发布脚本自动创建。
 
 ## 7. 同步上游（重点）
 
