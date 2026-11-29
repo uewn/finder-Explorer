@@ -143,3 +143,21 @@ bash Tools/Upstream/verify-after-sync.sh
 
 **隐私**：开启后，文件路径、选中项和必要的正文片段会随请求发给你配置的服务商；
 发送文件正文前会单独征求确认。API Key 存在应用本地数据库里，未额外加密。
+
+## 8. 代码托管
+
+| 远程 | 地址 | 用途 |
+| --- | --- | --- |
+| `gitee` | `git@gitee.com:zhoufangzhao/finder-explorer.git` | 主仓库，`main` 跟踪它 |
+| `origin` | `git@github.com:uewn/finder-Explorer.git` | GitHub 镜像 |
+| `upstream` | `https://github.com/3egirlsdream/Mac-Explorer.git` | 只读，用于同步原作者更新 |
+
+日常提交后推两端：
+
+```bash
+git push                 # 推到 Gitee（main 的 upstream 是 gitee/main）
+git push origin main     # 再推到 GitHub 镜像
+```
+
+`upstream` 永远不要 push。
+
