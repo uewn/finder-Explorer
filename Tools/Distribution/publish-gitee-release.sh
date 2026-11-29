@@ -69,7 +69,20 @@ release_id=$(printf '%s' "${release_json}" | python3 -c \
 
 if [ -z "${release_id}" ]; then
     echo "→ 创建 release"
-    notes=$(printf 'FinderExplorer %s\n\n基于上游 Mac-Explorer %s 的本地定制版本：品牌更名、新图标、右键打开终端、精简关于页。\n详细改动见仓库根目录 LOCAL-CHANGES.md。' "${version}" "${version}")
+    notes=$(cat <<RELEASE_NOTES
+FinderExplorer ${version}
+
+基于上游 Mac-Explorer 的本地定制版本，本版内容：
+
+1. 品牌更名为 FinderExplorer，更换应用图标。
+2. 右键菜单支持在终端中打开，装了 iTerm2 时自动出现对应入口。
+3. 精简关于页，移除上游作者专属的反馈与社群入口。
+4. 断开上游更新源，避免检查更新时被作者版本覆盖。
+
+安装：下载 DMG，拖入「应用程序」，首次打开请右键选择「打开」。
+详细改动与开发说明见仓库根目录的 LOCAL-CHANGES.md 与 HANDOFF.md。
+RELEASE_NOTES
+)
     created=$(curl -sS --max-time 60 -X POST "${api}/releases" \
         -d "access_token=${GITEE_TOKEN}" \
         --data-urlencode "tag_name=${tag}" \
