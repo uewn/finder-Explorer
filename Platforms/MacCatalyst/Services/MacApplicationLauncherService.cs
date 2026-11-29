@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using MacExplorer.Models;
 using MacExplorer.Services;
 using MacExplorer.Services.Impl;
 
@@ -62,9 +63,97 @@ public class MacApplicationLauncherService : IApplicationLauncherService
     }
 
     public Task OpenInTerminalAsync(string directoryPath)
+        => OpenInTerminalAsync(directoryPath, BuiltInOpenWithActions.TerminalBundleId);
+
+    public async Task OpenInTerminalAsync(string directoryPath, string bundleIdentifier)
     {
-        DistributionChannel.RequireWebsite("打开终端");
-        return RunAsync("/usr/bin/open", "-a", "Terminal", directoryPath);
+        var target = ResolveTerminalDirectory(directoryPath);
+        if (target == null) return;
+
+        DirectoryAccess.Current.EnsureAccess(target);
+
+        var terminal = string.IsNullOrWhiteSpace(bundleIdentifier)
+            ? BuiltInOpenWithActions.TerminalBundleId
+            : bundleIdentifier;
+
+        if (DistributionChannel.IsAppStore)
+        {
+            // Sandboxed builds cannot spawn /usr/bin/open. Handing the folder URL to
+            // LaunchServices is exactly what `open -a Terminal <folder>` does.
+            Platforms.MacOS.MacSandboxNative.OpenFiles([target], terminal);
+            return;
+        }
+
+        var applicationPath = Platforms.MacOS.MacSandboxNative.ApplicationPath(terminal);
+        var application = string.IsNullOrWhiteSpace(applicationPath)
+            ? (terminal == BuiltInOpenWithActions.TerminalBundleId
+                ? BuiltInOpenWithActions.TerminalDisplayName
+                : terminal)
+            : applicationPath;
+        await RunAsync("/usr/bin/open", "-a", application, target);
+    }
+
+    private static string? ResolveTerminalDirectory(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path)) return null;
+        if (Directory.Exists(path)) return path;
+        var parent = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(path));
+        return !string.IsNullOrEmpty(parent) && Directory.Exists(parent) ? parent : null;
+    }
+
+    private static readonly string[] TerminalProbeOrder =
+        [BuiltInOpenWithActions.TerminalBundleId, BuiltInOpenWithActions.ITermBundleId];
+
+    private static IReadOnlyList<TerminalApplication>? _terminalCache;
+    private static DateTime _terminalCacheExpiresUtc;
+    private static readonly object TerminalCacheLock = new();
+
+    public IReadOnlyList<TerminalApplication> InstalledTerminalApplications
+    {
+        get
+        {
+            lock (TerminalCacheLock)
+            {
+                if (_terminalCache != null && DateTime.UtcNow < _terminalCacheExpiresUtc)
+                    return _terminalCache;
+            }
+
+            var detected = DetectInstalledTerminals();
+            lock (TerminalCacheLock)
+            {
+                _terminalCache = detected;
+                // Picking up a freshly installed terminal should not require an app restart.
+                _terminalCacheExpiresUtc = DateTime.UtcNow.AddSeconds(30);
+            }
+            return detected;
+        }
+    }
+
+    private static IReadOnlyList<TerminalApplication> DetectInstalledTerminals()
+    {
+        var terminals = new List<TerminalApplication>();
+        foreach (var bundleId in TerminalProbeOrder)
+        {
+            bool installed;
+            try
+            {
+                installed = !string.IsNullOrWhiteSpace(
+                    Platforms.MacOS.MacSandboxNative.ApplicationPath(bundleId));
+            }
+            catch
+            {
+                // A native probe failure must never remove the terminal entry itself.
+                installed = bundleId == BuiltInOpenWithActions.TerminalBundleId;
+            }
+            if (!installed) continue;
+
+            terminals.Add(bundleId == BuiltInOpenWithActions.TerminalBundleId
+                ? TerminalApplication.SystemTerminal
+                : TerminalApplication.ITerm);
+        }
+
+        if (terminals.Count == 0) terminals.Add(TerminalApplication.SystemTerminal);
+        return terminals;
     }
 
     public Task RevealInFinderAsync(string filePath)

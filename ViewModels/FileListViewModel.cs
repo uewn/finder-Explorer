@@ -2700,13 +2700,11 @@ public partial class FileListViewModel : ObservableObject, IDisposable
         if (!isRemote)
         {
             actions.Add(ContextMenuAction.Separator);
-            if (_launcherService != null)
-            {
-                if (builtInStates.RevealInFinder)
-                    actions.Add(BuildRevealInFinderAction(entry.FullPath, contextPaths));
-                if (DistributionChannel.SupportsSystemIntegration && builtInStates.OpenInTerminal)
-                    actions.Add(BuildOpenInTerminalAction(GetTerminalDirectoryPath(entry)));
-            }
+            if (_launcherService != null && builtInStates.RevealInFinder)
+                actions.Add(BuildRevealInFinderAction(entry.FullPath, contextPaths));
+            var terminalActions = BuildTerminalActions(GetTerminalDirectoryPath(entry));
+            if (terminalActions.Count > 0)
+                actions.AddRange(terminalActions);
             if (_contextMenuService != null && includeDynamicActions)
                 actions.AddRange(await _contextMenuService.GetTopLevelOpenWithActionsAsync(entry.FullPath, contextPaths));
         }
@@ -2764,15 +2762,12 @@ public partial class FileListViewModel : ObservableObject, IDisposable
         (bool RevealInFinder, bool OpenInTerminal) states,
         IReadOnlyList<string>? allPaths = null)
     {
-        if (states is { RevealInFinder: true, OpenInTerminal: true })
+        // Terminal entries are always present in the top-level menu, so they never need a
+        // placeholder inside the open-with submenu.
+        if (states.RevealInFinder)
             return [];
 
-        var actions = new List<ContextMenuAction>();
-        if (!states.RevealInFinder)
-            actions.Add(BuildRevealInFinderAction(entry.FullPath, allPaths));
-        if (DistributionChannel.SupportsSystemIntegration && !states.OpenInTerminal)
-            actions.Add(BuildOpenInTerminalAction(GetTerminalDirectoryPath(entry)));
-        return actions;
+        return [BuildRevealInFinderAction(entry.FullPath, allPaths)];
     }
 
     private ContextMenuAction BuildRevealInFinderAction(string path, IReadOnlyList<string>? allPaths = null)
@@ -2789,25 +2784,51 @@ public partial class FileListViewModel : ObservableObject, IDisposable
         };
     }
 
-    private ContextMenuAction BuildOpenInTerminalAction(string directoryPath)
+    /// <summary>Terminal entries for a folder, shared by the file list and the home page menus.</summary>
+    public IReadOnlyList<ContextMenuAction> TerminalActionsForDirectory(string? directoryPath)
+        => _launcherService == null || IsBrowseOnly ? [] : BuildTerminalActions(directoryPath);
+
+    /// <summary>
+    /// The system Terminal is always offered and every other installed terminal (iTerm2 today)
+    /// gets its own entry, so the action never depends on open-with settings or build channel.
+    /// </summary>
+    private IReadOnlyList<ContextMenuAction> BuildTerminalActions(string? directoryPath)
     {
-        return new ContextMenuAction
+        var launcher = _launcherService;
+        if (launcher == null || string.IsNullOrWhiteSpace(directoryPath)) return [];
+        if (IsArchiveView) return [];
+        if (!Path.IsPathFullyQualified(directoryPath) || VirtualPath.IsRemotePath(directoryPath)) return [];
+
+        var terminals = launcher.InstalledTerminalApplications;
+        if (terminals.Count == 0) return [];
+
+        var openWith = _openWithAppService;
+        var actions = new List<ContextMenuAction>(terminals.Count);
+        foreach (var terminal in terminals)
         {
-            Label = LocalizationText.Get(BuiltInOpenWithActions.OpenInTerminalLabel),
-            IconSvg = Icons.Terminal,
-            LoadIconBase64Async = _openWithAppService == null
-                ? null
-                : () => _openWithAppService.GetAppIconBase64Async(BuiltInOpenWithActions.OpenInTerminalBundleId),
-            Execute = () => _launcherService!.OpenInTerminalAsync(directoryPath)
-        };
+            var bundleId = terminal.BundleId;
+            var target = directoryPath;
+            actions.Add(new ContextMenuAction
+            {
+                Label = terminal.IsDefault
+                    ? LocalizationText.Get(BuiltInOpenWithActions.OpenInTerminalLabel)
+                    : LocalizationText.Get("在 {0} 中打开", terminal.DisplayName),
+                IconSvg = Icons.Terminal,
+                // The real Terminal/iTerm icon replaces the SVG fallback once loaded, so the
+                // entry looks exactly like the app it launches.
+                LoadIconBase64Async = openWith == null
+                    ? null
+                    : () => openWith.GetAppIconBase64Async(bundleId),
+                Execute = () => launcher.OpenInTerminalAsync(target, bundleId)
+            });
+        }
+        return actions;
     }
 
     private static string GetTerminalDirectoryPath(FileSystemEntry entry)
         => entry.IsDirectory ? entry.FullPath : Path.GetDirectoryName(entry.FullPath) ?? entry.FullPath;
 
-    private async Task<List<ContextMenuAction>> BuildBackgroundOpenWithSubmenuAsync(
-        string currentPath,
-        (bool RevealInFinder, bool OpenInTerminal) builtInStates)
+    private async Task<List<ContextMenuAction>> BuildBackgroundOpenWithSubmenuAsync(string currentPath)
     {
         if (_openWithAppService == null || _launcherService == null)
             return [];
@@ -2827,9 +2848,6 @@ public partial class FileListViewModel : ObservableObject, IDisposable
                 Execute = () => _launcherService.OpenFileWithAppAsync(currentPath, configuredApp.BundleId)
             });
         }
-
-        if (DistributionChannel.SupportsSystemIntegration && !builtInStates.OpenInTerminal)
-            actions.Add(BuildOpenInTerminalAction(currentPath));
 
         return actions;
     }
@@ -2931,16 +2949,19 @@ public partial class FileListViewModel : ObservableObject, IDisposable
 
         var builtInStates = await GetBuiltInOpenWithStatesAsync();
 
-        if (DistributionChannel.SupportsSystemIntegration && _launcherService != null && builtInStates.OpenInTerminal)
+        var terminalActions = BuildTerminalActions(currentPath);
+        if (terminalActions.Count > 0)
         {
             actions.Add(ContextMenuAction.Separator);
-            actions.Add(BuildOpenInTerminalAction(currentPath));
+            if (builtInStates.RevealInFinder && _launcherService != null)
+                actions.Add(BuildRevealInFinderAction(currentPath));
+            actions.AddRange(terminalActions);
         }
 
         if (_contextMenuService != null)
             actions.AddRange(await _contextMenuService.GetTopLevelOpenWithActionsAsync(currentPath));
 
-        var openWithSubmenu = await BuildBackgroundOpenWithSubmenuAsync(currentPath, builtInStates);
+        var openWithSubmenu = await BuildBackgroundOpenWithSubmenuAsync(currentPath);
         if (openWithSubmenu.Count > 0)
         {
             actions.Add(ContextMenuAction.Separator);
@@ -2963,15 +2984,24 @@ public partial class FileListViewModel : ObservableObject, IDisposable
 
     private List<ContextMenuAction> BuildTrashFileContextMenu(FileSystemEntry entry)
     {
-        return
-        [
-            new ContextMenuAction
+        var actions = new List<ContextMenuAction>
+        {
+            new()
             {
                 Label = MacExplorer.Services.Impl.LocalizationText.Get("永久删除"),
                 IconSvg = Icons.Delete,
                 Execute = () => PermanentlyDeleteContextEntriesAsync(entry)
             }
-        ];
+        };
+
+        var terminalActions = BuildTerminalActions(GetTerminalDirectoryPath(entry));
+        if (terminalActions.Count > 0)
+        {
+            actions.Add(ContextMenuAction.Separator);
+            actions.AddRange(terminalActions);
+        }
+
+        return actions;
     }
 
     private IReadOnlyList<FileSystemEntry> GetContextEntries(FileSystemEntry entry)
@@ -3155,9 +3185,9 @@ public partial class FileListViewModel : ObservableObject, IDisposable
 
     private List<ContextMenuAction> BuildTrashBackgroundContextMenu()
     {
-        return
-        [
-            new ContextMenuAction
+        var actions = new List<ContextMenuAction>
+        {
+            new()
             {
                 Label = MacExplorer.Services.Impl.LocalizationText.Get("清倒废纸篓"),
                 IconSvg = Icons.Delete,
@@ -3167,7 +3197,17 @@ public partial class FileListViewModel : ObservableObject, IDisposable
                     await LoadDirectoryContentsAsync(forceRefresh: true);
                 }
             }
-        ];
+        };
+
+        var terminalActions = BuildTerminalActions(
+            IsTrashActive ? TrashPath : CurrentPath);
+        if (terminalActions.Count > 0)
+        {
+            actions.Add(ContextMenuAction.Separator);
+            actions.AddRange(terminalActions);
+        }
+
+        return actions;
     }
 
     private async Task<List<ContextMenuAction>> WireUpContextMenuActionsAsync(IReadOnlyList<ContextMenuAction> actions, FileSystemEntry entry)

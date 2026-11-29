@@ -105,7 +105,7 @@ public sealed class OpenWithMenuPlacementViewModelTests : FileListViewModelTestB
     [InlineData(true)]
     [InlineData(false)]
     [Trait("Kind", "UI")]
-    public async Task BuiltInActionsFollowSettingsAndStayMutuallyExclusive(bool enabled)
+    public async Task BuiltInActionsFollowSettingsAndTerminalIsAlwaysAvailable(bool enabled)
     {
         var files = new FakeFileService("/tmp/FKFinderBuiltIns");
         var entry = new FileSystemEntry { FullPath = "/tmp/FKFinderBuiltIns/a.txt", Name = "a.txt" };
@@ -121,31 +121,34 @@ public sealed class OpenWithMenuPlacementViewModelTests : FileListViewModelTestB
         var actions = await vm.LoadCompleteFileContextMenuAsync(entry);
         var openWith = Assert.Single(actions, action => action.Label == "打开方式");
 
-        foreach (var label in new[] { "在 Finder 中显示", "在终端中打开" })
+        // Show in Finder still follows the open-with placement setting.
+        if (enabled)
         {
-            if (enabled)
-            {
-                Assert.Contains(actions, action => action.Label == label);
-                Assert.DoesNotContain(openWith.SubItems!, action => action.Label == label);
-            }
-            else
-            {
-                Assert.DoesNotContain(actions, action => action.Label == label);
-                Assert.Contains(openWith.SubItems!, action => action.Label == label);
-            }
+            Assert.Contains(actions, action => action.Label == "在 Finder 中显示");
+            Assert.DoesNotContain(openWith.SubItems!, action => action.Label == "在 Finder 中显示");
         }
+        else
+        {
+            Assert.DoesNotContain(actions, action => action.Label == "在 Finder 中显示");
+            Assert.Contains(openWith.SubItems!, action => action.Label == "在 Finder 中显示");
+        }
+
+        // The terminal is a first-class entry no matter how open-with apps are configured.
+        Assert.Contains(actions, action => action.Label == "在终端中打开");
+        Assert.DoesNotContain(openWith.SubItems!, action => action.Label == "在终端中打开");
 
         var submenuApps = openWith.SubItems!.Select(action => action.Label).ToArray();
         Assert.Equal(enabled
             ? new[] { "VS Code" }
-            : new[] { "VS Code", "在 Finder 中显示", "在终端中打开" }, submenuApps);
+            : new[] { "VS Code", "在 Finder 中显示" }, submenuApps);
+
+        await Assert.Single(actions, action => action.Label == "在终端中打开").Execute!();
+        Assert.Equal("/tmp/FKFinderBuiltIns", launcher.TerminalPath);
 
         if (!enabled)
         {
             await Assert.Single(openWith.SubItems!, action => action.Label == "在 Finder 中显示").Execute!();
-            await Assert.Single(openWith.SubItems!, action => action.Label == "在终端中打开").Execute!();
             Assert.Equal(entry.FullPath, launcher.RevealedPath);
-            Assert.Equal("/tmp/FKFinderBuiltIns", launcher.TerminalPath);
         }
     }
 
@@ -153,7 +156,7 @@ public sealed class OpenWithMenuPlacementViewModelTests : FileListViewModelTestB
     [InlineData(true)]
     [InlineData(false)]
     [Trait("Kind", "UI")]
-    public async Task BackgroundMenuFollowsTerminalSetting(bool terminalEnabled)
+    public async Task BackgroundMenuAlwaysOffersTerminal(bool terminalEnabled)
     {
         var files = new FakeFileService("/tmp/FKFinderBuiltIns");
         var launcher = new PlacementLauncher();
@@ -164,16 +167,48 @@ public sealed class OpenWithMenuPlacementViewModelTests : FileListViewModelTestB
         await vm.ShowBackgroundContextMenuAsync(0, 0);
 
         var actions = vm.ContextMenuActions.ToArray();
-        Assert.Equal(terminalEnabled, actions.Any(action => action.Label == "在终端中打开"));
+        Assert.Contains(actions, action => action.Label == "在终端中打开");
         var submenu = Assert.Single(actions, action => action.Label == "打开方式");
-        Assert.Equal(
-            terminalEnabled ? new[] { "Kiro" } : new[] { "Kiro", "在终端中打开" },
-            submenu.SubItems!.Select(action => action.Label));
-        if (!terminalEnabled)
+        Assert.Equal(new[] { "Kiro" }, submenu.SubItems!.Select(action => action.Label));
+
+        await Assert.Single(actions, action => action.Label == "在终端中打开").Execute!();
+        Assert.Equal("/tmp/FKFinderBuiltIns", launcher.TerminalPath);
+    }
+
+    [AvaloniaTheory]
+    [InlineData(true)]
+    [InlineData(false)]
+    [Trait("Kind", "Unit")]
+    public async Task InstalledTerminalsEachGetTheirOwnMenuEntry(bool iTermInstalled)
+    {
+        var files = new FakeFileService("/tmp/FKFinderBuiltIns");
+        var entry = new FileSystemEntry { FullPath = "/tmp/FKFinderBuiltIns/a.txt", Name = "a.txt" };
+        files.Seed(entry);
+        var launcher = new PlacementLauncher
         {
-            await Assert.Single(submenu.SubItems!, action => action.Label == "在终端中打开").Execute!();
-            Assert.Equal("/tmp/FKFinderBuiltIns", launcher.TerminalPath);
+            Terminals = iTermInstalled
+                ? [TerminalApplication.SystemTerminal, TerminalApplication.ITerm]
+                : [TerminalApplication.SystemTerminal]
+        };
+        using var vm = CreateViewModel(files, launcherService: launcher);
+        await vm.RefreshAsync();
+
+        var actions = await vm.LoadCompleteFileContextMenuAsync(entry);
+
+        var system = Assert.Single(actions, action => action.Label == "在终端中打开");
+        await system.Execute!();
+        Assert.Equal(BuiltInOpenWithActions.TerminalBundleId, launcher.TerminalBundleId);
+        Assert.Equal("/tmp/FKFinderBuiltIns", launcher.TerminalPath);
+
+        var iterm = actions.Where(action => action.Label == "在 iTerm2 中打开").ToArray();
+        if (!iTermInstalled)
+        {
+            Assert.Empty(iterm);
+            return;
         }
+
+        await Assert.Single(iterm).Execute!();
+        Assert.Equal(BuiltInOpenWithActions.ITermBundleId, launcher.TerminalBundleId);
     }
 
     [Fact]
@@ -242,16 +277,24 @@ public abstract partial class FileListViewModelTestBase
 
     protected sealed class PlacementLauncher : IApplicationLauncherService
     {
+        public IReadOnlyList<TerminalApplication> Terminals { get; init; } = [TerminalApplication.SystemTerminal];
         public string? RevealedPath { get; private set; }
         public string? TerminalPath { get; private set; }
+        public string? TerminalBundleId { get; private set; }
 
         public Task OpenFileAsync(string filePath) => Task.CompletedTask;
         public Task OpenFileWithAppAsync(string filePath, string bundleIdentifier) => Task.CompletedTask;
         public Task OpenInEditorAsync(string path, string cliName, string bundleId) => Task.CompletedTask;
 
+        public IReadOnlyList<TerminalApplication> InstalledTerminalApplications => Terminals;
+
         public Task OpenInTerminalAsync(string directoryPath)
+            => OpenInTerminalAsync(directoryPath, BuiltInOpenWithActions.TerminalBundleId);
+
+        public Task OpenInTerminalAsync(string directoryPath, string bundleIdentifier)
         {
             TerminalPath = directoryPath;
+            TerminalBundleId = bundleIdentifier;
             return Task.CompletedTask;
         }
 

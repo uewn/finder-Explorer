@@ -235,6 +235,27 @@ public sealed class HomeItemActions : IDisposable
                 _status(result.PendingFiles > 0 ? MacExplorer.Services.Impl.LocalizationText.Get("已移除收藏，等待同步 Finder。") : MacExplorer.Services.Impl.LocalizationText.Get("已移除收藏，原文件保持不变。"));
             }));
         }
+
+        AppendTerminalItems(menu, entry);
+    }
+
+    /// <summary>Keeps "open in terminal" reachable from home page tiles and favorites too.</summary>
+    private void AppendTerminalItems(ContextMenu menu, FileSystemEntry entry)
+    {
+        if (!Path.IsPathFullyQualified(entry.FullPath)) return;
+
+        var directory = entry.IsDirectory
+            ? entry.FullPath
+            : Path.GetDirectoryName(entry.FullPath);
+        var terminals = _navigation.TerminalActionsForDirectory(directory);
+        if (terminals.Count == 0) return;
+
+        menu.Items.Add(new Separator());
+        foreach (var terminal in terminals)
+        {
+            var execute = terminal.Execute ?? (() => Task.CompletedTask);
+            menu.Items.Add(ActionItem(terminal.Label, execute, icon: Icons.Terminal));
+        }
     }
 
     public ContextMenu CreateFolderMenu(FileTag tag, Action? beforeNavigate = null)

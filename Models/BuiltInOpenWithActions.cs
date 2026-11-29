@@ -11,9 +11,12 @@ public static class BuiltInOpenWithActions
 
     public const string FinderAppPath = "/System/Library/CoreServices/Finder.app";
     public const string TerminalBundleId = "com.apple.Terminal";
+    public const string ITermBundleId = "com.googlecode.iterm2";
 
     public const string RevealInFinderLabel = "在 Finder 中显示";
     public const string OpenInTerminalLabel = "在终端中打开";
+    public const string TerminalDisplayName = "终端";
+    public const string ITermDisplayName = "iTerm2";
 
     public static bool IsBuiltIn(string bundleId)
         => IsRevealInFinder(bundleId) || IsOpenInTerminal(bundleId);
